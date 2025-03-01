@@ -6,17 +6,28 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
+
 // Sets default values
 AESCapistChar::AESCapistChar()
 {
- 	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	//Variavles
+	WalkSpeed = 250.0f;
+
+	//Components
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>("SpringArm");
-	SpringArm->SetupAttachment(RootComponent);
+	SpringArm->SetupAttachment(GetMesh(),TEXT("CameraSocket"));
 	SpringArm->bUsePawnControlRotation = true;
 	bUseControllerRotationYaw = false;
 
 	Camera = CreateDefaultSubobject<UCameraComponent>("Camera");
 	Camera->SetupAttachment(SpringArm);
+
+	CharacterMovement = GetCharacterMovement();
+	CharacterMovement->bOrientRotationToMovement = true;
+	CharacterMovement->MaxWalkSpeed = WalkSpeed;
+	CharacterMovement->MaxAcceleration = 800.0f;
+	CharacterMovement->BrakingDecelerationWalking = 800.0f;
+	CharacterMovement->BrakingFriction = 0.4f;
 }
 
 // Called when the game starts or when spawned
@@ -76,11 +87,11 @@ void AESCapistChar::MoveRight(float AxisValue)
 
 void AESCapistChar::LookUp(float AxisValue)
 {
-	AddControllerPitchInput(AxisValue);
+	AddControllerYawInput(AxisValue);
 }
 
 void AESCapistChar::Turn(float AxisValue)
 {
-	AddControllerYawInput(AxisValue);
+	AddControllerPitchInput(AxisValue);
 }
 

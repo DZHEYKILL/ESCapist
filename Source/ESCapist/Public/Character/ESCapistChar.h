@@ -6,6 +6,10 @@
 #include "GameFramework/Character.h"
 #include "ESCapistChar.generated.h"
 
+class USpringArmComponent;
+class UCameraComponent;
+
+
 UCLASS()
 class ESCAPIST_API AESCapistChar : public ACharacter
 {
@@ -26,4 +30,18 @@ public:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
+	UPROPERTY(EditDefaultsOnly)
+	USpringArmComponent* SpringArm;
+	UPROPERTY(EditDefaultsOnly)
+	UCameraComponent* Camera;
+	UCharacterMovementComponent* CharacterMovement;
+
+	UPROPERTY(EditDefaultsOnly)
+	float WalkSpeed;
+
+	void MoveForward(float AxisValue);
+	void MoveRight(float AxisValue);
+
+	void LookUp(float AxisValue);
+	void Turn(float AxisValue);
 };
