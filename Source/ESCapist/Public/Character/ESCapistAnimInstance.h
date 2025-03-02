@@ -27,6 +27,12 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	FVector LeftFoot;
 
+	//Look Around
+	UPROPERTY(BlueprintReadOnly, Category = "AimOffset")
+	float LookYaw;
+	UPROPERTY(BlueprintReadOnly, Category = "AimOffset")
+	float LookPitch;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	float Speed;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)

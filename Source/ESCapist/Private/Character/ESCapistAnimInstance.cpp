@@ -3,6 +3,7 @@
 #include "Character/ESCapistAnimInstance.h"
 #include "Character/ESCapistChar.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Kismet/KismetMathLibrary.h"
 
 
 void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
@@ -25,6 +26,13 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		LeftFoot = ESCapist->GetMesh()->GetBoneLocation("LeftFoot");
 
 		ActorLocation = ESCapist->GetActorLocation();
+
+		FRotator ControlRot = ESCapist->GetControlRotation();
+		FRotator ActorRot = ESCapist->GetActorRotation();
+		FRotator DeltaRot = UKismetMathLibrary::NormalizedDeltaRotator(ControlRot, ActorRot);
+
+		LookYaw = DeltaRot.Yaw;
+		
 	}
 
 }

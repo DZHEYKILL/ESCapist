@@ -25,7 +25,7 @@ AESCapistChar::AESCapistChar()
 	CharacterMovement = GetCharacterMovement();
 	CharacterMovement->bOrientRotationToMovement = true;
 	CharacterMovement->MaxWalkSpeed = WalkSpeed;
-	CharacterMovement->MaxAcceleration = 800.0f;
+	CharacterMovement->MaxAcceleration = 500.0f;
 	CharacterMovement->BrakingDecelerationWalking = 800.0f;
 	CharacterMovement->BrakingFriction = 0.4f;
 }
