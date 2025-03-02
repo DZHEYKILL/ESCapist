@@ -21,6 +21,10 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 
 		bIsInAir = ESCapist->GetCharacterMovement()->IsFalling();
 
+		RightFoot = ESCapist->GetMesh()->GetBoneLocation("RightFoot");
+		LeftFoot = ESCapist->GetMesh()->GetBoneLocation("LeftFoot");
+
+		ActorLocation = ESCapist->GetActorLocation();
 	}
 
 }

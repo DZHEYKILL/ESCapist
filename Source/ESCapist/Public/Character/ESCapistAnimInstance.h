@@ -19,6 +19,14 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	class AESCapistChar* ESCapist;
 
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	FVector ActorLocation;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	FVector RightFoot;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	FVector LeftFoot;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	float Speed;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
