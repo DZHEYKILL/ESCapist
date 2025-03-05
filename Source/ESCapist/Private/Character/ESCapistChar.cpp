@@ -28,6 +28,7 @@ AESCapistChar::AESCapistChar()
 	CharacterMovement->MaxAcceleration = 500.0f;
 	CharacterMovement->BrakingDecelerationWalking = 800.0f;
 	CharacterMovement->BrakingFriction = 0.4f;
+	
 }
 
 // Called when the game starts or when spawned

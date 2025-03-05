@@ -33,6 +33,10 @@ public:
 	UPROPERTY(BlueprintReadOnly, Category = "AimOffset")
 	float LookPitch;
 
+	//
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	float Direction;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	float Speed;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
