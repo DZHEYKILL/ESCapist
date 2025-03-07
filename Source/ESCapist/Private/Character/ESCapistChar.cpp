@@ -11,7 +11,7 @@
 AESCapistChar::AESCapistChar()
 {
 	//Variavles
-	WalkSpeed = 200.0f;
+	WalkSpeed = 180.0f;
 
 	//Components
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>("SpringArm");

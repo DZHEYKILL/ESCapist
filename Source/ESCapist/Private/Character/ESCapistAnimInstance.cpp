@@ -43,15 +43,15 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		}
 		else
 		{
-		FVector ForwardVector = ESCapist->GetActorForwardVector(); // “екущее направление персонажа
-		FVector InputVector = ESCapist->GetCharacterMovement()->GetLastInputVector().GetSafeNormal();
-
-
-		// ”гол между текущим forward vector и направлением движени€
+		FVector ForwardVector = ESCapist->GetActorForwardVector();
+		FVector InputVector = ESCapist->GetCharacterMovement()->GetLastInputVector();
+		/*
+		Test = InputVector;
 		Direction = FMath::RadiansToDegrees(FMath::Acos(FVector::DotProduct(ForwardVector, InputVector)));
-
-		// ќпредел€ем, влево или вправо движение
+		*/
 		FVector Cross = FVector::CrossProduct(ForwardVector, InputVector);
+		Direction = FMath::RadiansToDegrees(FMath::Atan2(Cross.Z, FVector::DotProduct(ForwardVector, InputVector)));
+
 
 		}
 	}
