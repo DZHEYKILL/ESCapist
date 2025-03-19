@@ -12,6 +12,7 @@ AESCapistChar::AESCapistChar()
 {
 	//Variavles
 	WalkSpeed = 180.0f;
+	SprintSpeed = 540.0f;
 
 	//Components
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>("SpringArm");
@@ -56,7 +57,12 @@ void AESCapistChar::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 	PlayerInputComponent->BindAxis("LookUp", this, &AESCapistChar::LookUp);
 	PlayerInputComponent->BindAxis("Turn", this, &AESCapistChar::Turn);
 
-	//PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &AESCapistChar::fJump);
+
+
+	PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &AESCapistChar::JumpAction);
+
+	PlayerInputComponent->BindAction("Sprint", IE_Pressed, this, &AESCapistChar::SprintStart);
+	PlayerInputComponent->BindAction("Sprint", IE_Released, this, &AESCapistChar::SprintStop);
 
 }
 
@@ -94,5 +100,20 @@ void AESCapistChar::LookUp(float AxisValue)
 void AESCapistChar::Turn(float AxisValue)
 {
 	AddControllerPitchInput(AxisValue);
+}
+
+void AESCapistChar::JumpAction()
+{
+	Jump();
+}
+
+void AESCapistChar::SprintStart()
+{
+	CharacterMovement->MaxWalkSpeed = SprintSpeed;
+}
+
+void AESCapistChar::SprintStop()
+{
+	CharacterMovement->MaxWalkSpeed = WalkSpeed;
 }
 

@@ -36,6 +36,7 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 
 
 		//Direction = CalculateDirection(ESCapist->GetVelocity(), ESCapist->GetActorRotation());
+		/*
 		
 		if (Speed == 0.0f)
 		{
@@ -43,17 +44,15 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		}
 		else
 		{
+		*/
 		FVector ForwardVector = ESCapist->GetActorForwardVector();
 		FVector InputVector = ESCapist->GetCharacterMovement()->GetLastInputVector();
-		/*
-		Test = InputVector;
-		Direction = FMath::RadiansToDegrees(FMath::Acos(FVector::DotProduct(ForwardVector, InputVector)));
-		*/
+
 		FVector Cross = FVector::CrossProduct(ForwardVector, InputVector);
 		Direction = FMath::RadiansToDegrees(FMath::Atan2(Cross.Z, FVector::DotProduct(ForwardVector, InputVector)));
 
 
-		}
+		//}
 	}
 
 }

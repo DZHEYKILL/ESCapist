@@ -38,10 +38,17 @@ public:
 
 	UPROPERTY(EditDefaultsOnly)
 	float WalkSpeed;
+	UPROPERTY(EditDefaultsOnly)
+	float SprintSpeed;
 
 	void MoveForward(float AxisValue);
 	void MoveRight(float AxisValue);
 
 	void LookUp(float AxisValue);
 	void Turn(float AxisValue);
+
+	void JumpAction();
+
+	void SprintStart();
+	void SprintStop();
 };
