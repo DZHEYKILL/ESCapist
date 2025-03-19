@@ -110,10 +110,12 @@ void AESCapistChar::JumpAction()
 void AESCapistChar::SprintStart()
 {
 	CharacterMovement->MaxWalkSpeed = SprintSpeed;
+	bisSprint = true;
 }
 
 void AESCapistChar::SprintStop()
 {
 	CharacterMovement->MaxWalkSpeed = WalkSpeed;
+	bisSprint = false;
 }
 

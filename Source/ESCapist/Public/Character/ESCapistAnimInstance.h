@@ -36,15 +36,14 @@ public:
 	//
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	float Direction;
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	FVector Test;
+	
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	float Speed;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	bool bIsInAir;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	bool bIsAccelerating;
+	bool bisSprint;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	float MovementOffset;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)

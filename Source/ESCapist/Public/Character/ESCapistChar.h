@@ -40,6 +40,8 @@ public:
 	float WalkSpeed;
 	UPROPERTY(EditDefaultsOnly)
 	float SprintSpeed;
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
+	bool bisSprint;
 
 	void MoveForward(float AxisValue);
 	void MoveRight(float AxisValue);

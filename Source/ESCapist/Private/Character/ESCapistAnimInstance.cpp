@@ -33,7 +33,7 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 
 		LookYaw = DeltaRot.Yaw;
 
-
+		bisSprint = ESCapist->bisSprint;
 
 		//Direction = CalculateDirection(ESCapist->GetVelocity(), ESCapist->GetActorRotation());
 		/*
