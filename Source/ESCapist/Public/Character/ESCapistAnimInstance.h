@@ -26,6 +26,9 @@ public:
 	FVector RightFoot;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	FVector LeftFoot;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	float ZVelocity;
+
 
 	//Look Around
 	UPROPERTY(BlueprintReadOnly, Category = "AimOffset")

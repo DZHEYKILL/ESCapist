@@ -43,13 +43,17 @@ public:
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
 	bool bisSprint;
 
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	bool bIsInAir;
+
 	void MoveForward(float AxisValue);
 	void MoveRight(float AxisValue);
 
 	void LookUp(float AxisValue);
 	void Turn(float AxisValue);
 
-	void JumpAction();
+	void JumpStart();
+	void JumpStop();
 
 	void SprintStart();
 	void SprintStop();

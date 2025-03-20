@@ -29,7 +29,8 @@ AESCapistChar::AESCapistChar()
 	CharacterMovement->MaxAcceleration = 500.0f;
 	CharacterMovement->BrakingDecelerationWalking = 800.0f;
 	CharacterMovement->BrakingFriction = 0.4f;
-	
+	CharacterMovement->JumpZVelocity = 560.0f;
+	CharacterMovement->AirControlBoostMultiplayer = 0.1f;
 }
 
 // Called when the game starts or when spawned
@@ -43,6 +44,8 @@ void AESCapistChar::BeginPlay()
 void AESCapistChar::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	bIsInAir = CharacterMovement->IsFalling();
 
 }
 
@@ -59,7 +62,7 @@ void AESCapistChar::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 
 
 
-	PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &AESCapistChar::JumpAction);
+	PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &AESCapistChar::JumpStart);
 
 	PlayerInputComponent->BindAction("Sprint", IE_Pressed, this, &AESCapistChar::SprintStart);
 	PlayerInputComponent->BindAction("Sprint", IE_Released, this, &AESCapistChar::SprintStop);
@@ -102,9 +105,15 @@ void AESCapistChar::Turn(float AxisValue)
 	AddControllerPitchInput(AxisValue);
 }
 
-void AESCapistChar::JumpAction()
+void AESCapistChar::JumpStart()
 {
 	Jump();
+}
+
+void AESCapistChar::JumpStop()
+{
+	StopJumping();
+	
 }
 
 void AESCapistChar::SprintStart()

@@ -15,25 +15,29 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 
 	if (ESCapist)
 	{
-		//SetDefaultValues
+		ActorLocation = ESCapist->GetActorLocation();
+
+		//Velocity X/Y
 		FVector Velocity = ESCapist->GetVelocity();
 		Velocity.Z = 0;
 		Speed = Velocity.Size();
 
-		bIsInAir = ESCapist->GetCharacterMovement()->IsFalling();
-
+		//Foots Positions
 		RightFoot = ESCapist->GetMesh()->GetBoneLocation("RightFoot");
 		LeftFoot = ESCapist->GetMesh()->GetBoneLocation("LeftFoot");
 
-		ActorLocation = ESCapist->GetActorLocation();
-
+		//Head Movement
 		FRotator ControlRot = ESCapist->GetControlRotation();
 		FRotator ActorRot = ESCapist->GetActorRotation();
 		FRotator DeltaRot = UKismetMathLibrary::NormalizedDeltaRotator(ControlRot, ActorRot);
-
 		LookYaw = DeltaRot.Yaw;
 
+		//Sprint
 		bisSprint = ESCapist->bisSprint;
+
+		//Jump
+		bIsInAir = ESCapist->bIsInAir;
+		ZVelocity = ESCapist->GetVelocity().Z;
 
 		//Direction = CalculateDirection(ESCapist->GetVelocity(), ESCapist->GetActorRotation());
 		/*
@@ -45,6 +49,7 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		else
 		{
 		*/
+		//Angle Between Actor & Input
 		FVector ForwardVector = ESCapist->GetActorForwardVector();
 		FVector InputVector = ESCapist->GetCharacterMovement()->GetLastInputVector();
 
