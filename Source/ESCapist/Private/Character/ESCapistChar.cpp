@@ -5,7 +5,7 @@
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
-
+#include "Engine/StaticMeshActor.h"
 
 // Sets default values
 AESCapistChar::AESCapistChar()
@@ -30,7 +30,7 @@ AESCapistChar::AESCapistChar()
 	CharacterMovement->BrakingDecelerationWalking = 800.0f;
 	CharacterMovement->BrakingFriction = 0.4f;
 	CharacterMovement->JumpZVelocity = 560.0f;
-	CharacterMovement->AirControlBoostMultiplayer = 0.1f;
+	CharacterMovement->AirControlBoostMultiplier = 0.1f;
 }
 
 // Called when the game starts or when spawned
@@ -126,5 +126,62 @@ void AESCapistChar::SprintStop()
 {
 	CharacterMovement->MaxWalkSpeed = WalkSpeed;
 	bisSprint = false;
+}
+
+bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float RightLeftVelocity, float LaunchVelocity)
+{
+
+	bool bCanWallRun = false;
+
+	if (bIsInAir)
+	{
+		FVector Start = GetActorLocation();
+		FVector RightVector = GetActorRightVector();
+		FVector End = Start + (RightVector * TraceDrct);
+
+		FHitResult HitResult;
+
+		FCollisionQueryParams QueryParams;
+		QueryParams.AddIgnoredActor(this);
+
+		bool bHit = GetWorld()->LineTraceSingleByChannel(
+			HitResult,     
+			Start,          
+			End,             
+			ECC_Visibility,   
+			QueryParams     
+		);
+
+		if (AActor* HitActor = HitResult.GetActor())
+		{
+			bCanWallRun = HitActor->IsA(AStaticMeshActor::StaticClass()) && bHit && bIsInAir;
+
+			if (bCanWallRun)
+			{
+				FVector Normal = HitResult.ImpactNormal;
+
+				FVector WallRunVelocity = GetActorForwardVector() * 600;
+				CharacterMovement->GravityScale = 0.4f;
+				CharacterMovement->Velocity = FVector(WallRunVelocity.X, WallRunVelocity.Y, CharacterMovement->Velocity.Z);
+
+				FRotator Rotation = Normal.Rotation();
+				float fYawWallRun = Rotation.Yaw + TraceDrct;
+				FRotator FixWallRunZ = FRotator(0.0f, fYawWallRun, 0.0f);
+				SetActorRotation(FixWallRunZ);
+				
+				DrawDebugLine(GetWorld(), Start, End, FColor::Red, false, 2.0f, 0, 2.0f);
+
+			}
+			else
+			{
+				CharacterMovement->GravityScale = 1.0f;
+			}
+		}
+
+	}
+
+
+
+	return false;
 }
 

@@ -57,4 +57,7 @@ public:
 
 	void SprintStart();
 	void SprintStop();
+
+	UFUNCTION(BlueprintCallable)
+	bool WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float RightLeftVelocity, float LaunchVelocity);
 };
