@@ -184,6 +184,8 @@ bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float R
 					//FVector Launch = FVector(LaunchMath.X, LaunchMath.Y, 0.0f);
 					FVector Launch = FVector(LaunchMath.X, LaunchMath.Y, LaunchVelocity);
 					LaunchCharacter(Launch, false, false);
+
+					
 				}
 			}
 		}
