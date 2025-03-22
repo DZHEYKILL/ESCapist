@@ -30,9 +30,9 @@ public:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
-	UPROPERTY(EditDefaultsOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	USpringArmComponent* SpringArm;
-	UPROPERTY(EditDefaultsOnly)
+	UPROPERTY(EditDefaultsOnly , BlueprintReadWrite)
 	UCameraComponent* Camera;
 	UCharacterMovementComponent* CharacterMovement;
 
@@ -42,7 +42,8 @@ public:
 	float SprintSpeed;
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
 	bool bisSprint;
-
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	bool bIsJump;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bIsInAir;
 
@@ -60,4 +61,10 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	bool WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float RightLeftVelocity, float LaunchVelocity);
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	bool bisLeftWall;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	bool bisRightWall;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	bool bisWallRunning;
 };

@@ -47,6 +47,11 @@ void AESCapistChar::Tick(float DeltaTime)
 
 	bIsInAir = CharacterMovement->IsFalling();
 
+	//leftWall
+	bisLeftWall = WallRunningSystem(-90.0f, 90.0f, 4.0f, 250.0f);
+	//RightWall
+	bisRightWall = WallRunningSystem(90.0f, -90.0f, 4.0f, 250.0f);
+
 }
 
 // Called to bind functionality to input
@@ -63,6 +68,7 @@ void AESCapistChar::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 
 
 	PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &AESCapistChar::JumpStart);
+	PlayerInputComponent->BindAction("Jump", IE_Released, this, &AESCapistChar::JumpStop);
 
 	PlayerInputComponent->BindAction("Sprint", IE_Pressed, this, &AESCapistChar::SprintStart);
 	PlayerInputComponent->BindAction("Sprint", IE_Released, this, &AESCapistChar::SprintStop);
@@ -108,12 +114,13 @@ void AESCapistChar::Turn(float AxisValue)
 void AESCapistChar::JumpStart()
 {
 	Jump();
+	bIsJump = true;
 }
 
 void AESCapistChar::JumpStop()
 {
 	StopJumping();
-	
+	bIsJump = false;
 }
 
 void AESCapistChar::SprintStart()
@@ -154,7 +161,7 @@ bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float R
 
 		if (AActor* HitActor = HitResult.GetActor())
 		{
-			bCanWallRun = HitActor->IsA(AStaticMeshActor::StaticClass()) && bHit && bIsInAir;
+			bCanWallRun = HitActor->IsA(AStaticMeshActor::StaticClass()) && bHit && bIsInAir && CharacterMovement->Velocity.Z <= 200.0f;
 
 			if (bCanWallRun)
 			{
@@ -171,17 +178,24 @@ bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float R
 				
 				DrawDebugLine(GetWorld(), Start, End, FColor::Red, false, 2.0f, 0, 2.0f);
 
-			}
-			else
-			{
-				CharacterMovement->GravityScale = 1.0f;
+				if (bIsJump )
+				{
+					FVector LaunchMath = GetActorRightVector() * RightLeftVelocity * LaunchDrct + GetActorForwardVector();
+					//FVector Launch = FVector(LaunchMath.X, LaunchMath.Y, 0.0f);
+					FVector Launch = FVector(LaunchMath.X, LaunchMath.Y, LaunchVelocity);
+					LaunchCharacter(Launch, false, false);
+				}
 			}
 		}
-
+		else
+		{
+			CharacterMovement->GravityScale = 1.0f;
+			DrawDebugLine(GetWorld(), Start, End, FColor::Green, false, 2.0f, 0, 2.0f);
+		}
+		return bCanWallRun;
 	}
 
+	return bCanWallRun;
 
-
-	return false;
 }
 
