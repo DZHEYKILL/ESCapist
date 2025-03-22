@@ -56,7 +56,10 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		FVector Cross = FVector::CrossProduct(ForwardVector, InputVector);
 		Direction = FMath::RadiansToDegrees(FMath::Atan2(Cross.Z, FVector::DotProduct(ForwardVector, InputVector)));
 
+		bisLeftWallRun = ESCapist->bisLeftWall;
+		bisRightWallRun = ESCapist->bisRightWall;
 
+		bIsJump = ESCapist->bIsJump;
 		//}
 	}
 

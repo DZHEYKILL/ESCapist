@@ -40,11 +40,18 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	float Direction;
 	
+	//WallRunning
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	bool bisLeftWallRun;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	bool bisRightWallRun;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	float Speed;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	bool bIsInAir;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	bool bIsJump;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	bool bisSprint;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
