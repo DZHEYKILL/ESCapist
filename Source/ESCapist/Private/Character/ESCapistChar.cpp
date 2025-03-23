@@ -31,6 +31,7 @@ AESCapistChar::AESCapistChar()
 	CharacterMovement->BrakingFriction = 0.4f;
 	CharacterMovement->JumpZVelocity = 560.0f;
 	CharacterMovement->AirControlBoostMultiplier = 0.1f;
+	CharacterMovement->RotationRate = FRotator(0.0f,240.0f,0.0f);
 }
 
 // Called when the game starts or when spawned
@@ -48,9 +49,15 @@ void AESCapistChar::Tick(float DeltaTime)
 	bIsInAir = CharacterMovement->IsFalling();
 
 	//leftWall
+	if (!bisRightWall)
+	{
 	bisLeftWall = WallRunningSystem(-90.0f, 90.0f, 4.0f, 250.0f);
+	}
 	//RightWall
+	if (!bisLeftWall)
+	{
 	bisRightWall = WallRunningSystem(90.0f, -90.0f, 4.0f, 250.0f);
+	}
 
 }
 
@@ -137,7 +144,6 @@ void AESCapistChar::SprintStop()
 
 bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float RightLeftVelocity, float LaunchVelocity)
 {
-
 	bool bCanWallRun = false;
 
 	if (bIsInAir)
@@ -168,7 +174,7 @@ bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float R
 				FVector Normal = HitResult.ImpactNormal;
 
 				FVector WallRunVelocity = GetActorForwardVector() * 600;
-				CharacterMovement->GravityScale = 0.4f;
+				CharacterMovement->GravityScale = 0.3f;
 				CharacterMovement->Velocity = FVector(WallRunVelocity.X, WallRunVelocity.Y, CharacterMovement->Velocity.Z);
 
 				FRotator Rotation = Normal.Rotation();
@@ -176,6 +182,8 @@ bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float R
 				FRotator FixWallRunZ = FRotator(0.0f, fYawWallRun, 0.0f);
 				SetActorRotation(FixWallRunZ);
 				
+				CharacterMovement->RotationRate = FRotator(0.0f, 0.0f, 0.0f);
+
 				DrawDebugLine(GetWorld(), Start, End, FColor::Red, false, 2.0f, 0, 2.0f);
 
 				if (bIsJump )
@@ -184,16 +192,17 @@ bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float R
 					//FVector Launch = FVector(LaunchMath.X, LaunchMath.Y, 0.0f);
 					FVector Launch = FVector(LaunchMath.X, LaunchMath.Y, LaunchVelocity);
 					LaunchCharacter(Launch, false, false);
-
-					
 				}
 			}
 		}
-		else
+		if (!bCanWallRun)
 		{
 			CharacterMovement->GravityScale = 1.0f;
+			CharacterMovement->RotationRate = FRotator(0.0f, 240.0f, 0.0f);
+
 			DrawDebugLine(GetWorld(), Start, End, FColor::Green, false, 2.0f, 0, 2.0f);
 		}
+
 		return bCanWallRun;
 	}
 
