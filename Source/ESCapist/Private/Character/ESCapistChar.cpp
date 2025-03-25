@@ -5,6 +5,7 @@
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Weapon/BaseWeapon.h"
 #include "Engine/StaticMeshActor.h"
 
 // Sets default values
@@ -20,6 +21,7 @@ AESCapistChar::AESCapistChar()
 	SpringArm->bUsePawnControlRotation = true;
 	bUseControllerRotationYaw = false;
 
+
 	Camera = CreateDefaultSubobject<UCameraComponent>("Camera");
 	Camera->SetupAttachment(SpringArm);
 
@@ -32,12 +34,17 @@ AESCapistChar::AESCapistChar()
 	CharacterMovement->JumpZVelocity = 560.0f;
 	CharacterMovement->AirControlBoostMultiplier = 0.1f;
 	CharacterMovement->RotationRate = FRotator(0.0f,240.0f,0.0f);
+
+	MainWeapon = CreateDefaultSubobject<ABaseWeapon>("MainWeapon");
+
 }
 
 // Called when the game starts or when spawned
 void AESCapistChar::BeginPlay()
 {
 	Super::BeginPlay();
+
+	
 	
 }
 
