@@ -5,7 +5,7 @@
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
-#include "Weapon/BaseWeapon.h"
+#include "Weapon/MainWeapon.h"
 #include "Engine/StaticMeshActor.h"
 
 // Sets default values
@@ -35,7 +35,7 @@ AESCapistChar::AESCapistChar()
 	CharacterMovement->AirControlBoostMultiplier = 0.1f;
 	CharacterMovement->RotationRate = FRotator(0.0f,240.0f,0.0f);
 
-	MainWeapon = CreateDefaultSubobject<ABaseWeapon>("MainWeapon");
+	
 
 }
 

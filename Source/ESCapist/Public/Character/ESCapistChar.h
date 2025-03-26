@@ -8,7 +8,7 @@
 
 class USpringArmComponent;
 class UCameraComponent;
-class ABaseWeapon;
+class AMainWeapon;
 
 UCLASS()
 class ESCAPIST_API AESCapistChar : public ACharacter
@@ -38,7 +38,9 @@ public:
 	
 	//Weapon
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
-	ABaseWeapon* MainWeapon;
+	AMainWeapon* ActorMainWeapon;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	TSubclassOf<AMainWeapon> RefMainWeapon;
 
 	UPROPERTY(EditDefaultsOnly)
 	float WalkSpeed;

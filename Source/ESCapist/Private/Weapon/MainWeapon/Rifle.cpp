@@ -9,6 +9,7 @@ ARifle::ARifle()
 
 void ARifle::PrimaryAttack()
 {
+	UE_LOG(LogTemp, Warning, TEXT("RIFLE"));
 }
 
 void ARifle::Optional()

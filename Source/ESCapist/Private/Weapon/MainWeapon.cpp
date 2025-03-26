@@ -10,6 +10,7 @@ AMainWeapon::AMainWeapon()
 
 void AMainWeapon::PrimaryAttack()
 {
+	UE_LOG(LogTemp, Warning, TEXT("PIZDA"));
 }
 
 void AMainWeapon::Optional()
