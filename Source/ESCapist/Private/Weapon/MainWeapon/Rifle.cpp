@@ -2,6 +2,7 @@
 
 
 #include "Weapon/MainWeapon/Rifle.h"
+#include "Weapon/WeaponComponent/WeaponComponent.h"
 
 ARifle::ARifle()
 {

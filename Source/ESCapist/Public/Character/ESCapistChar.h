@@ -4,14 +4,16 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "Character/Interactable.h" 
 #include "ESCapistChar.generated.h"
 
 class USpringArmComponent;
 class UCameraComponent;
 class AMainWeapon;
 
+
 UCLASS()
-class ESCAPIST_API AESCapistChar : public ACharacter
+class ESCAPIST_API AESCapistChar : public ACharacter, public IInteractable
 {
 	GENERATED_BODY()
 
@@ -64,6 +66,8 @@ public:
 
 	void SprintStart();
 	void SprintStop();
+
+	void Interact();
 
 	UFUNCTION(BlueprintCallable)
 	bool WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float RightLeftVelocity, float LaunchVelocity);

@@ -87,6 +87,8 @@ void AESCapistChar::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 	PlayerInputComponent->BindAction("Sprint", IE_Pressed, this, &AESCapistChar::SprintStart);
 	PlayerInputComponent->BindAction("Sprint", IE_Released, this, &AESCapistChar::SprintStop);
 
+	PlayerInputComponent->BindAction("Interaction", IE_Pressed, this, &AESCapistChar::Interact);
+
 }
 
 void AESCapistChar::MoveForward(float AxisValue)
@@ -147,6 +149,35 @@ void AESCapistChar::SprintStop()
 {
 	CharacterMovement->MaxWalkSpeed = WalkSpeed;
 	bisSprint = false;
+}
+
+void AESCapistChar::Interact()
+{
+	FHitResult Hit;
+	FVector Start = GetActorLocation();
+	FVector End = Start + GetActorForwardVector() * 200.f;
+
+	FCollisionQueryParams Params;
+	Params.AddIgnoredActor(this);
+
+	// Рисуем линию трассировки
+	DrawDebugLine(GetWorld(), Start, End, FColor::Green, false, 2.0f, 0, 2.0f);
+
+	// Выполняем трассировку
+	if (GetWorld()->LineTraceSingleByChannel(
+		Hit, 
+		Start, 
+		End, 
+		ECC_Visibility, 
+		Params))
+	{
+		AActor* HitActor = Hit.GetActor();
+		if (HitActor && HitActor->Implements<UInteractable>())
+		{
+			// Вызываем правильный метод через Execute_Interact
+			IInteractable::Execute_Interact(HitActor, this);
+		}
+	}
 }
 
 bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float RightLeftVelocity, float LaunchVelocity)

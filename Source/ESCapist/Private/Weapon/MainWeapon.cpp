@@ -6,6 +6,7 @@
 AMainWeapon::AMainWeapon()
 {
 
+
 }
 
 void AMainWeapon::PrimaryAttack()

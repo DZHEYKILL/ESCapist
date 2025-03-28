@@ -7,6 +7,7 @@
 #include "MainWeapon.generated.h"
 
 
+
 UCLASS()
 class ESCAPIST_API AMainWeapon : public ABaseWeapon
 {
@@ -18,5 +19,6 @@ public:
 	UFUNCTION(BlueprintCallable)
 	virtual void PrimaryAttack() override;
 	virtual void Optional() override;
+
 
 };
