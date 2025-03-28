@@ -5,7 +5,9 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "Character/Interactable.h" 
+
 #include "WorkBench.generated.h"
+
 
 
 UCLASS()
@@ -26,5 +28,6 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+	//UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "Interaction")
 	virtual void Interact_Implementation(APawn* InstigatorPawn) override;
 };

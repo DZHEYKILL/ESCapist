@@ -180,6 +180,11 @@ void AESCapistChar::Interact()
 	}
 }
 
+void AESCapistChar::SetWeapon(TSubclassOf<AMainWeapon> WeaponToSet)
+{
+	RefMainWeapon = WeaponToSet;
+}
+
 bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float RightLeftVelocity, float LaunchVelocity)
 {
 	bool bCanWallRun = false;

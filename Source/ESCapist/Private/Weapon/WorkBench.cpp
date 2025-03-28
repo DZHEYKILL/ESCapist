@@ -2,6 +2,10 @@
 
 
 #include "Weapon/WorkBench.h"
+#include "Weapon/BaseWeapon.h"
+#include "Weapon/MainWeapon.h"
+#include "Weapon/MainWeapon/Rifle.h"
+#include "Weapon/MainWeapon/Sword.h"
 
 // Sets default values
 AWorkBench::AWorkBench()
@@ -27,5 +31,11 @@ void AWorkBench::Tick(float DeltaTime)
 
 void AWorkBench::Interact_Implementation(APawn* InstigatorPawn)
 {
-	UE_LOG(LogTemp, Warning, TEXT("Work Bench SU4KA! %s"), *InstigatorPawn->GetName());
+	if (!InstigatorPawn)
+	{
+
+		UE_LOG(LogTemp, Warning, TEXT("Work Bench SU4KA! %s"), *InstigatorPawn->GetName());
+
+		return;
+	}
 }

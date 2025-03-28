@@ -41,7 +41,7 @@ public:
 	//Weapon
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
 	AMainWeapon* ActorMainWeapon;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
 	TSubclassOf<AMainWeapon> RefMainWeapon;
 
 	UPROPERTY(EditDefaultsOnly)
@@ -68,6 +68,8 @@ public:
 	void SprintStop();
 
 	void Interact();
+	UFUNCTION(BlueprintCallable)
+	void SetWeapon(TSubclassOf<AMainWeapon> WeaponToSet);
 
 	UFUNCTION(BlueprintCallable)
 	bool WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float RightLeftVelocity, float LaunchVelocity);
