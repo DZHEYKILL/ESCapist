@@ -4,13 +4,11 @@
 
 #include "CoreMinimal.h"
 #include "Weapon/WeaponComponent/WeaponComponent.h"
-#include "Butt_lvl1.generated.h"
+#include "Butt.generated.h"
 
-/**
- * 
- */
+
 UCLASS()
-class ESCAPIST_API AButt_lvl1 : public AWeaponComponent
+class ESCAPIST_API AButt : public AWeaponComponent
 {
 	GENERATED_BODY()
 	

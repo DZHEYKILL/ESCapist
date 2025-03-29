@@ -6,12 +6,32 @@
 #include "GameFramework/Actor.h"
 #include "BaseWeapon.generated.h"
 
+class AWeaponComponent;
+
 UENUM(BlueprintType)
 enum class EWeaponType : uint8
 {
 	Gun UMETA(DisplayName = "Gun"),
 	Melee UMETA(DisplayName = "Melee")
 };
+
+UENUM(BlueprintType)
+enum class EWeaponSlot : uint8
+{
+	Main UMETA(DisplayName = "Main"),
+	Additional UMETA(DisplayName = "Additional")
+};
+
+
+UENUM(BlueprintType)
+enum class EWeaponComponentType : uint8
+{
+	Butt UMETA(DisplayName = "Butt"),
+	Barrel UMETA(DisplayName = "Barrel"),
+	Clip UMETA(DisplayName = "Clip"),
+	Grip UMETA(DisplayName = "Grip"),
+};
+
 UCLASS(Abstract)
 class ESCAPIST_API ABaseWeapon : public AActor
 {
@@ -26,6 +46,15 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapon")
 	EWeaponType WeaponType;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapon")
+	EWeaponSlot WeaponSlot;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapon")
+	UStaticMeshComponent* WeaponMesh;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapon")
+	TMap<EWeaponComponentType, AWeaponComponent*> Components;
 
 
 	virtual void PrimaryAttack() PURE_VIRTUAL(ABaseWeapon::PrimaryAttack, );

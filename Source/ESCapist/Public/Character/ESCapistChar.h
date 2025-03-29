@@ -9,8 +9,7 @@
 
 class USpringArmComponent;
 class UCameraComponent;
-class AMainWeapon;
-
+class ABaseWeapon;
 
 UCLASS()
 class ESCAPIST_API AESCapistChar : public ACharacter, public IInteractable
@@ -39,10 +38,13 @@ public:
 	UCharacterMovementComponent* CharacterMovement;
 	
 	//Weapon
+	
+	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
-	AMainWeapon* ActorMainWeapon;
+	ABaseWeapon* ActorMainWeapon;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
-	TSubclassOf<AMainWeapon> RefMainWeapon;
+	TSubclassOf<ABaseWeapon> RefMainWeapon;
+	
 
 	UPROPERTY(EditDefaultsOnly)
 	float WalkSpeed;
@@ -68,8 +70,6 @@ public:
 	void SprintStop();
 
 	void Interact();
-	UFUNCTION(BlueprintCallable)
-	void SetWeapon(TSubclassOf<AMainWeapon> WeaponToSet);
 
 	UFUNCTION(BlueprintCallable)
 	bool WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float RightLeftVelocity, float LaunchVelocity);

@@ -6,11 +6,11 @@
 // Sets default values
 AWeaponComponent::AWeaponComponent()
 {
-	RootScene = CreateDefaultSubobject<USceneComponent>(TEXT("RootScene"));
-	RootComponent = RootScene;
 
+	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("DefaultScene"));
 	StaticMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("StaticMesh"));
-	StaticMesh->SetupAttachment(RootScene);
+	StaticMesh->SetupAttachment(RootComponent);
 }
+
 
 

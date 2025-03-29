@@ -5,8 +5,8 @@
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
-#include "Weapon/MainWeapon.h"
 #include "Engine/StaticMeshActor.h"
+#include "Weapon/BaseWeapon.h"
 
 // Sets default values
 AESCapistChar::AESCapistChar()
@@ -178,11 +178,6 @@ void AESCapistChar::Interact()
 			IInteractable::Execute_Interact(HitActor, this);
 		}
 	}
-}
-
-void AESCapistChar::SetWeapon(TSubclassOf<AMainWeapon> WeaponToSet)
-{
-	RefMainWeapon = WeaponToSet;
 }
 
 bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float RightLeftVelocity, float LaunchVelocity)

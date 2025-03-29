@@ -5,10 +5,10 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "Character/Interactable.h" 
-
+#include "Weapon/BaseWeapon.h"
 #include "WorkBench.generated.h"
 
-
+class AWeaponComponent;
 
 UCLASS()
 class ESCAPIST_API AWorkBench : public AActor , public IInteractable
@@ -17,17 +17,21 @@ class ESCAPIST_API AWorkBench : public AActor , public IInteractable
 	GENERATED_BODY()
 	
 public:	
-	// Sets default values for this actor's properties
+
 	AWorkBench();
 
-protected:
-	// Called when the game starts or when spawned
-	virtual void BeginPlay() override;
 
-public:	
-	// Called every frame
-	virtual void Tick(float DeltaTime) override;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapons")
+	TSubclassOf<ABaseWeapon> MainWeaponToSet;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapons")
+	TSubclassOf<ABaseWeapon> AdditionalWeaponToSet;
 
-	//UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "Interaction")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "WeaponComponents")
+	TSubclassOf<AWeaponComponent> ComponentToSet;
+
+
 	virtual void Interact_Implementation(APawn* InstigatorPawn) override;
+
+	
+
 };

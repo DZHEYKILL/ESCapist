@@ -15,9 +15,12 @@ public:
 	// Sets default values for this actor's properties
 	AWeaponComponent();
 
-	UPROPERTY(VisibleAnywhere, Category = "Components")
-	USceneComponent* RootScene;
+	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "WeaponComponent")
 	UStaticMeshComponent* StaticMesh;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "WeaponComponent")
+	FString SocketName;
 
 };
