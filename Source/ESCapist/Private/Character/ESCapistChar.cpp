@@ -11,9 +11,14 @@
 // Sets default values
 AESCapistChar::AESCapistChar()
 {
-	//Variavles
+	//  VARIABLES  //
+
+	//Movement
 	WalkSpeed = 180.0f;
 	SprintSpeed = 540.0f;
+
+	//Weapon
+	
 
 	//Components
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>("SpringArm");
@@ -89,6 +94,10 @@ void AESCapistChar::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 
 	PlayerInputComponent->BindAction("Interaction", IE_Pressed, this, &AESCapistChar::Interact);
 
+	PlayerInputComponent->BindAction("PrimaryAttack", IE_Pressed, this, &AESCapistChar::StartPrimaryAttackWeapon);
+	PlayerInputComponent->BindAction("PrimaryAttack", IE_Released, this, &AESCapistChar::StopPrimaryAttackWeapon);
+
+	PlayerInputComponent->BindAction("Optional", IE_Released, this, &AESCapistChar::StartOptionalWeapon);
 }
 
 void AESCapistChar::MoveForward(float AxisValue)
@@ -149,6 +158,28 @@ void AESCapistChar::SprintStop()
 {
 	CharacterMovement->MaxWalkSpeed = WalkSpeed;
 	bisSprint = false;
+}
+
+void AESCapistChar::StartPrimaryAttackWeapon()
+{
+	ActorMainWeapon->PrimaryAttack();
+	bisPrimaryAttack = true;
+}
+
+void AESCapistChar::StopPrimaryAttackWeapon()
+{
+	bisPrimaryAttack = false;
+}
+
+void AESCapistChar::StartOptionalWeapon()
+{
+	ActorMainWeapon->Optional();
+	bisOprionalWeapon = true;
+}
+
+void AESCapistChar::StopOptionalWeapon()
+{
+	bisOprionalWeapon = false;
 }
 
 void AESCapistChar::Interact()

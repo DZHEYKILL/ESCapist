@@ -38,8 +38,6 @@ public:
 	UCharacterMovementComponent* CharacterMovement;
 	
 	//Weapon
-	
-	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
 	ABaseWeapon* ActorMainWeapon;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
@@ -56,6 +54,10 @@ public:
 	bool bIsJump;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bIsInAir;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	bool bisPrimaryAttack;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	bool bisOprionalWeapon;
 
 	void MoveForward(float AxisValue);
 	void MoveRight(float AxisValue);
@@ -68,6 +70,12 @@ public:
 
 	void SprintStart();
 	void SprintStop();
+
+	void StartPrimaryAttackWeapon();
+	void StopPrimaryAttackWeapon();
+
+	void StartOptionalWeapon();
+	void StopOptionalWeapon();
 
 	void Interact();
 

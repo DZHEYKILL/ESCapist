@@ -23,6 +23,7 @@ enum class EWeaponSlot : uint8
 };
 
 
+
 UENUM(BlueprintType)
 enum class EWeaponComponentType : uint8
 {
@@ -31,6 +32,7 @@ enum class EWeaponComponentType : uint8
 	Clip UMETA(DisplayName = "Clip"),
 	Grip UMETA(DisplayName = "Grip"),
 };
+
 
 UCLASS(Abstract)
 class ESCAPIST_API ABaseWeapon : public AActor
@@ -41,20 +43,21 @@ public:
 	// Sets default values for this actor's properties
 	ABaseWeapon();
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapon")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weapon")
 	FString WeaponName;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapon")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weapon")
 	EWeaponType WeaponType;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapon")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly , Category = "Weapon")
 	EWeaponSlot WeaponSlot;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapon")
 	UStaticMeshComponent* WeaponMesh;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapon")
-	TMap<EWeaponComponentType, AWeaponComponent*> Components;
+	TMap<FString, AWeaponComponent*> Components;
+
 
 
 	virtual void PrimaryAttack() PURE_VIRTUAL(ABaseWeapon::PrimaryAttack, );

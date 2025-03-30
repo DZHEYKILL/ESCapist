@@ -13,5 +13,10 @@ UCLASS()
 class ESCAPIST_API ASword : public ABaseWeapon
 {
 	GENERATED_BODY()
+
+	ASword();
+
+	virtual void PrimaryAttack() override;
+	virtual void Optional() override;
 	
 };

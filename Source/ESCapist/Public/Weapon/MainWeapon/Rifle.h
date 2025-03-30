@@ -7,15 +7,13 @@
 #include "Rifle.generated.h"
 
 
+
 UCLASS()
 class ESCAPIST_API ARifle : public ABaseWeapon
 {
 	GENERATED_BODY()
 
 	ARifle();
-
-
-
 
 	virtual void PrimaryAttack() override;
 	virtual void Optional() override;
