@@ -42,6 +42,13 @@ public:
 	ABaseWeapon* ActorMainWeapon;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
 	TSubclassOf<ABaseWeapon> RefMainWeapon;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
+	bool bisMainWeaponChoose;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	bool bisPrimaryAttack;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	bool bisOptionalAttack;
+
 	
 
 	UPROPERTY(EditDefaultsOnly)
@@ -54,10 +61,6 @@ public:
 	bool bIsJump;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bIsInAir;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	bool bisPrimaryAttack;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	bool bisOprionalWeapon;
 
 	void MoveForward(float AxisValue);
 	void MoveRight(float AxisValue);

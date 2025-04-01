@@ -97,7 +97,8 @@ void AESCapistChar::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 	PlayerInputComponent->BindAction("PrimaryAttack", IE_Pressed, this, &AESCapistChar::StartPrimaryAttackWeapon);
 	PlayerInputComponent->BindAction("PrimaryAttack", IE_Released, this, &AESCapistChar::StopPrimaryAttackWeapon);
 
-	PlayerInputComponent->BindAction("Optional", IE_Released, this, &AESCapistChar::StartOptionalWeapon);
+	PlayerInputComponent->BindAction("Optional", IE_Pressed, this, &AESCapistChar::StartOptionalWeapon);
+	PlayerInputComponent->BindAction("Optional", IE_Released, this, &AESCapistChar::StopOptionalWeapon);
 }
 
 void AESCapistChar::MoveForward(float AxisValue)
@@ -174,12 +175,19 @@ void AESCapistChar::StopPrimaryAttackWeapon()
 void AESCapistChar::StartOptionalWeapon()
 {
 	ActorMainWeapon->Optional();
-	bisOprionalWeapon = true;
+	bisOptionalAttack = true;
+	if (bisMainWeaponChoose && ActorMainWeapon->WeaponType == EWeaponType::Gun)
+	{
+		CharacterMovement->bOrientRotationToMovement = false;
+		bUseControllerRotationYaw = true;
+	}
 }
 
 void AESCapistChar::StopOptionalWeapon()
 {
-	bisOprionalWeapon = false;
+	bisOptionalAttack = false;
+	CharacterMovement->bOrientRotationToMovement = true;
+	bUseControllerRotationYaw = false;
 }
 
 void AESCapistChar::Interact()

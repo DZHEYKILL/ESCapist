@@ -18,6 +18,12 @@ ARifle::ARifle()
 	
 
 }
+void ARifle::BeginPlay()
+{
+	Super::BeginPlay();
+
+
+}
 void ARifle::PrimaryAttack()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Primary() called in Rifle %s"), *GetName());
@@ -26,4 +32,6 @@ void ARifle::PrimaryAttack()
 void ARifle::Optional()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Optional() called in Rifle %s"), *GetName());
+
+
 }

@@ -15,6 +15,10 @@ class ESCAPIST_API ARifle : public ABaseWeapon
 
 	ARifle();
 
+	virtual void BeginPlay() override;
+
+
 	virtual void PrimaryAttack() override;
 	virtual void Optional() override;
+
 };
