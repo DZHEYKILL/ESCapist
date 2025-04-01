@@ -18,7 +18,7 @@ AESCapistChar::AESCapistChar()
 	SprintSpeed = 540.0f;
 
 	//Weapon
-	
+	bisMainWeaponChoose = false;
 
 	//Components
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>("SpringArm");
@@ -57,6 +57,8 @@ void AESCapistChar::BeginPlay()
 void AESCapistChar::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	DeltaTimeVar = DeltaTime;
 
 	bIsInAir = CharacterMovement->IsFalling();
 
@@ -97,8 +99,10 @@ void AESCapistChar::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 	PlayerInputComponent->BindAction("PrimaryAttack", IE_Pressed, this, &AESCapistChar::StartPrimaryAttackWeapon);
 	PlayerInputComponent->BindAction("PrimaryAttack", IE_Released, this, &AESCapistChar::StopPrimaryAttackWeapon);
 
-	PlayerInputComponent->BindAction("Optional", IE_Pressed, this, &AESCapistChar::StartOptionalWeapon);
-	PlayerInputComponent->BindAction("Optional", IE_Released, this, &AESCapistChar::StopOptionalWeapon);
+	PlayerInputComponent->BindAction("MainWeaponChoose", IE_Pressed, this, &AESCapistChar::StartMainWeaponChoose);
+	PlayerInputComponent->BindAction("MainWeaponChoose", IE_Released, this, &AESCapistChar::StopMainWeaponChoose);
+
+	
 }
 
 void AESCapistChar::MoveForward(float AxisValue)
@@ -161,6 +165,16 @@ void AESCapistChar::SprintStop()
 	bisSprint = false;
 }
 
+void AESCapistChar::StartMainWeaponChoose()
+{
+	//bisMainWeaponChoose = true;
+}
+
+void AESCapistChar::StopMainWeaponChoose()
+{
+	//bisMainWeaponChoose = false;
+}
+
 void AESCapistChar::StartPrimaryAttackWeapon()
 {
 	ActorMainWeapon->PrimaryAttack();
@@ -176,18 +190,23 @@ void AESCapistChar::StartOptionalWeapon()
 {
 	ActorMainWeapon->Optional();
 	bisOptionalAttack = true;
+
 	if (bisMainWeaponChoose && ActorMainWeapon->WeaponType == EWeaponType::Gun)
 	{
-		CharacterMovement->bOrientRotationToMovement = false;
-		bUseControllerRotationYaw = true;
+		//CharacterMovement->bOrientRotationToMovement = false;
+		//bUseControllerRotationYaw = true;
+		
 	}
+
 }
 
 void AESCapistChar::StopOptionalWeapon()
 {
 	bisOptionalAttack = false;
-	CharacterMovement->bOrientRotationToMovement = true;
-	bUseControllerRotationYaw = false;
+
+	//CharacterMovement->bOrientRotationToMovement = true;
+	//bUseControllerRotationYaw = false;
+
 }
 
 void AESCapistChar::Interact()

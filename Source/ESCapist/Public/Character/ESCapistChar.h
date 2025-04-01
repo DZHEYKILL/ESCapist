@@ -37,20 +37,9 @@ public:
 	UCameraComponent* Camera;
 	UCharacterMovementComponent* CharacterMovement;
 	
-	//Weapon
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
-	ABaseWeapon* ActorMainWeapon;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
-	TSubclassOf<ABaseWeapon> RefMainWeapon;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
-	bool bisMainWeaponChoose;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
-	bool bisPrimaryAttack;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
-	bool bisOptionalAttack;
-
+	float DeltaTimeVar;
 	
-
+	//Movement
 	UPROPERTY(EditDefaultsOnly)
 	float WalkSpeed;
 	UPROPERTY(EditDefaultsOnly)
@@ -74,14 +63,10 @@ public:
 	void SprintStart();
 	void SprintStop();
 
-	void StartPrimaryAttackWeapon();
-	void StopPrimaryAttackWeapon();
-
-	void StartOptionalWeapon();
-	void StopOptionalWeapon();
 
 	void Interact();
-
+	
+	//WallRunning
 	UFUNCTION(BlueprintCallable)
 	bool WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float RightLeftVelocity, float LaunchVelocity);
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
@@ -90,4 +75,29 @@ public:
 	bool bisRightWall;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bisWallRunning;
+
+
+	//Weapon
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
+	ABaseWeapon* ActorMainWeapon;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
+	TSubclassOf<ABaseWeapon> RefMainWeapon;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
+	bool bisMainWeaponChoose;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	bool bisPrimaryAttack;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	bool bisOptionalAttack;
+
+
+	void StartMainWeaponChoose();
+	void StopMainWeaponChoose();
+
+	void StartPrimaryAttackWeapon();
+	void StopPrimaryAttackWeapon();
+
+	UFUNCTION(BlueprintCallable)
+	void StartOptionalWeapon();
+	UFUNCTION(BlueprintCallable)
+	void StopOptionalWeapon();
 };
