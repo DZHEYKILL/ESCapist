@@ -88,7 +88,8 @@ public:
 	bool bisPrimaryAttack;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	bool bisOptionalAttack;
-
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	bool bCanOptionalRifle;
 
 	void StartMainWeaponChoose();
 	void StopMainWeaponChoose();

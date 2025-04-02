@@ -62,6 +62,7 @@ void AESCapistChar::Tick(float DeltaTime)
 
 	bIsInAir = CharacterMovement->IsFalling();
 
+	bCanOptionalRifle = !bIsInAir && CharacterMovement->MaxWalkSpeed == WalkSpeed;
 	//leftWall
 	if (!bisRightWall)
 	{
@@ -186,26 +187,45 @@ void AESCapistChar::StopPrimaryAttackWeapon()
 	bisPrimaryAttack = false;
 }
 
+//BP Function
 void AESCapistChar::StartOptionalWeapon()
 {
-	ActorMainWeapon->Optional();
-	bisOptionalAttack = true;
+	
+		ActorMainWeapon->Optional();
+		bisOptionalAttack = true;
 
-	if (bisMainWeaponChoose && ActorMainWeapon->WeaponType == EWeaponType::Gun)
-	{
-		//CharacterMovement->bOrientRotationToMovement = false;
-		//bUseControllerRotationYaw = true;
-		
-	}
+		if (bisMainWeaponChoose && ActorMainWeapon->WeaponType == EWeaponType::Gun)
+		{
+			
+			
+			if (bCanOptionalRifle)
+			{
+				bUseControllerRotationYaw = true;
+				CharacterMovement->bOrientRotationToMovement = false;
+			}
+			else
+			{
+				bUseControllerRotationYaw = false;
+				CharacterMovement->bOrientRotationToMovement = true;
+			}
+
+		}
 
 }
 
+//BP Function
 void AESCapistChar::StopOptionalWeapon()
 {
 	bisOptionalAttack = false;
 
-	//CharacterMovement->bOrientRotationToMovement = true;
-	//bUseControllerRotationYaw = false;
+	if (bisMainWeaponChoose && ActorMainWeapon->WeaponType == EWeaponType::Gun)
+	{
+		
+		bUseControllerRotationYaw = false;
+		CharacterMovement->bOrientRotationToMovement = true;
+		
+	}
+
 
 }
 

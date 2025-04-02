@@ -39,16 +39,7 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		bIsInAir = ESCapist->bIsInAir;
 		ZVelocity = ESCapist->GetVelocity().Z;
 
-		//Direction = CalculateDirection(ESCapist->GetVelocity(), ESCapist->GetActorRotation());
-		/*
-		
-		if (Speed == 0.0f)
-		{
-			Direction = 0.0f;
-		}
-		else
-		{
-		*/
+	
 		//Angle Between Actor & Input
 		FVector ForwardVector = ESCapist->GetActorForwardVector();
 		FVector InputVector = ESCapist->GetCharacterMovement()->GetLastInputVector();
@@ -60,7 +51,7 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		bisRightWallRun = ESCapist->bisRightWall;
 
 		bIsJump = ESCapist->bIsJump;
-		//}
+	
 	}
 
 }
