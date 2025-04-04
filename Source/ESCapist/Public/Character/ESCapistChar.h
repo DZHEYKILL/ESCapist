@@ -50,6 +50,8 @@ public:
 	bool bIsJump;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bIsInAir;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	bool bIsCanBackFlip;
 
 	void MoveForward(float AxisValue);
 	void MoveRight(float AxisValue);
@@ -62,7 +64,6 @@ public:
 
 	void SprintStart();
 	void SprintStop();
-
 
 	void Interact();
 	
@@ -90,6 +91,13 @@ public:
 	bool bisOptionalAttack;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	bool bCanOptionalRifle;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	float DeltaRot;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	bool bAimRotateLeft;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	bool bAimRotateRight;
 
 	void StartMainWeaponChoose();
 	void StopMainWeaponChoose();

@@ -55,9 +55,11 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	bool bisSprint;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-	float MovementOffset;
+	bool bIsCanBackFlip;
+
+	//Weapon
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-	bool bAimingAnim;
+	bool bAimRotateLeft;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-	bool bFireAnim;
+	bool bAimRotateRight;
 };

@@ -7,6 +7,9 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/StaticMeshActor.h"
 #include "Weapon/BaseWeapon.h"
+#include "GameFramework/Actor.h"
+#include "Kismet/KismetMathLibrary.h"
+#include "Math/UnrealMathUtility.h"
 
 // Sets default values
 AESCapistChar::AESCapistChar()
@@ -19,6 +22,7 @@ AESCapistChar::AESCapistChar()
 
 	//Weapon
 	bisMainWeaponChoose = false;
+	
 
 	//Components
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>("SpringArm");
@@ -62,7 +66,7 @@ void AESCapistChar::Tick(float DeltaTime)
 
 	bIsInAir = CharacterMovement->IsFalling();
 
-	bCanOptionalRifle = !bIsInAir && CharacterMovement->MaxWalkSpeed == WalkSpeed;
+	
 	//leftWall
 	if (!bisRightWall)
 	{
@@ -135,6 +139,44 @@ void AESCapistChar::MoveRight(float AxisValue)
 void AESCapistChar::LookUp(float AxisValue)
 {
 	AddControllerYawInput(AxisValue);
+
+	GetControlRotation();
+	GetActorRotation();
+	FRotator DeltaForAim = UKismetMathLibrary::NormalizedDeltaRotator(GetControlRotation(), GetActorRotation());
+	DeltaRot = FMath::RoundToFloat(DeltaForAim.Yaw);
+
+	if (bisOptionalAttack && bisMainWeaponChoose && ActorMainWeapon->WeaponType == EWeaponType::Gun)
+	{
+		if (!bIsInAir)
+		{
+			CharacterMovement->bUseControllerDesiredRotation = true;
+			CharacterMovement->bOrientRotationToMovement = false;
+			CharacterMovement->MaxWalkSpeed = WalkSpeed;
+		}
+		if (DeltaRot > 90.0f && bIsInAir)
+		{
+			bAimRotateRight = true;
+			CharacterMovement->bUseControllerDesiredRotation = true;
+			CharacterMovement->bOrientRotationToMovement = false;
+		}
+		if (DeltaRot < -90.0f && bIsInAir)
+		{
+			bAimRotateLeft = true;
+			CharacterMovement->bUseControllerDesiredRotation = true;
+			CharacterMovement->bOrientRotationToMovement = false;
+		}
+		if (DeltaRot == 0.0 && bIsInAir)
+		{
+
+			bAimRotateRight = false;
+			bAimRotateLeft = false;
+			CharacterMovement->bUseControllerDesiredRotation = false;
+			CharacterMovement->bOrientRotationToMovement = true;
+
+		}
+	}
+
+	
 }
 
 void AESCapistChar::Turn(float AxisValue)
@@ -144,8 +186,40 @@ void AESCapistChar::Turn(float AxisValue)
 
 void AESCapistChar::JumpStart()
 {
+
+
+	//BackFlip
+	FVector Start = GetActorLocation() + GetActorForwardVector() * 150.0f;
+	FVector DownVector = GetActorUpVector() * -500.0f;
+	FVector End = Start + DownVector;
+
+	FHitResult HitResult;
+
+	FCollisionQueryParams QueryParams;
+	QueryParams.AddIgnoredActor(this);
+
+	bool bHit = GetWorld()->LineTraceSingleByChannel(
+	HitResult,
+	Start,
+	End,
+	ECC_Visibility,
+	QueryParams);
+
+		if (!HitResult.bBlockingHit)
+		{
+				bIsCanBackFlip = true;
+		}
+		else
+		{
+				bIsCanBackFlip = false;
+		}
+	//////////////////////////////////
+
 	Jump();
 	bIsJump = true;
+
+	
+
 }
 
 void AESCapistChar::JumpStop()
@@ -156,8 +230,13 @@ void AESCapistChar::JumpStop()
 
 void AESCapistChar::SprintStart()
 {
+
+
 	CharacterMovement->MaxWalkSpeed = SprintSpeed;
 	bisSprint = true;
+
+	
+
 }
 
 void AESCapistChar::SprintStop()
@@ -190,26 +269,23 @@ void AESCapistChar::StopPrimaryAttackWeapon()
 //BP Function
 void AESCapistChar::StartOptionalWeapon()
 {
-	
+
+	if (bisMainWeaponChoose && ActorMainWeapon->WeaponType == EWeaponType::Gun)
+	{
+		
 		ActorMainWeapon->Optional();
 		bisOptionalAttack = true;
+		
+		
+		
+	};
 
-		if (bisMainWeaponChoose && ActorMainWeapon->WeaponType == EWeaponType::Gun)
-		{
-			
-			
-			if (bCanOptionalRifle)
-			{
-				bUseControllerRotationYaw = true;
-				CharacterMovement->bOrientRotationToMovement = false;
-			}
-			else
-			{
-				bUseControllerRotationYaw = false;
-				CharacterMovement->bOrientRotationToMovement = true;
-			}
+	if (bisMainWeaponChoose && ActorMainWeapon->WeaponType == EWeaponType::Melee)
+	{
+		
+		///////
 
-		}
+	}
 
 }
 
@@ -217,6 +293,7 @@ void AESCapistChar::StartOptionalWeapon()
 void AESCapistChar::StopOptionalWeapon()
 {
 	bisOptionalAttack = false;
+
 
 	if (bisMainWeaponChoose && ActorMainWeapon->WeaponType == EWeaponType::Gun)
 	{
@@ -297,8 +374,6 @@ bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float R
 				float fYawWallRun = Rotation.Yaw + TraceDrct;
 				FRotator FixWallRunZ = FRotator(0.0f, fYawWallRun, 0.0f);
 				SetActorRotation(FixWallRunZ);
-				
-				CharacterMovement->RotationRate = FRotator(0.0f, 0.0f, 0.0f);
 
 				DrawDebugLine(GetWorld(), Start, End, FColor::Red, false, 2.0f, 0, 2.0f);
 
@@ -314,7 +389,6 @@ bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float R
 		if (!bCanWallRun)
 		{
 			CharacterMovement->GravityScale = 1.0f;
-			CharacterMovement->RotationRate = FRotator(0.0f, 240.0f, 0.0f);
 
 			DrawDebugLine(GetWorld(), Start, End, FColor::Green, false, 2.0f, 0, 2.0f);
 		}

@@ -38,7 +38,7 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		//Jump
 		bIsInAir = ESCapist->bIsInAir;
 		ZVelocity = ESCapist->GetVelocity().Z;
-
+		bIsCanBackFlip = ESCapist->bIsCanBackFlip;
 	
 		//Angle Between Actor & Input
 		FVector ForwardVector = ESCapist->GetActorForwardVector();
