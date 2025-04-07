@@ -27,6 +27,18 @@ void ARifle::BeginPlay()
 void ARifle::PrimaryAttack()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Primary() called in Rifle %s"), *GetName());
+
+	FVector SpawnLocation = WeaponMesh->GetSocketLocation("Bullet_Socket");
+	FRotator SpawnRotation = WeaponMesh->GetSocketRotation("Bullet_Socket");
+
+	FActorSpawnParameters SpawnParams;
+	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
+	ABullet* Bullet = GetWorld()->SpawnActor<ABullet>(BulletClass, SpawnLocation, SpawnRotation, SpawnParams);
+	if (Bullet)
+	{
+		Bullet->InitBullet(SpawnRotation.Vector());
+	}
 }
 
 void ARifle::Optional()

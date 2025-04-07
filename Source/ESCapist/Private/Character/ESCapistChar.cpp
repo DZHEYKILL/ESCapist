@@ -382,7 +382,7 @@ bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float R
 				FRotator FixWallRunZ = FRotator(0.0f, fYawWallRun, 0.0f);
 				SetActorRotation(FixWallRunZ);
 
-				DrawDebugLine(GetWorld(), Start, End, FColor::Red, false, 2.0f, 0, 2.0f);
+				//DrawDebugLine(GetWorld(), Start, End, FColor::Red, false, 2.0f, 0, 2.0f);
 
 				if (bIsJump )
 				{
@@ -397,7 +397,7 @@ bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float R
 		{
 			CharacterMovement->GravityScale = 1.0f;
 
-			DrawDebugLine(GetWorld(), Start, End, FColor::Green, false, 2.0f, 0, 2.0f);
+			//DrawDebugLine(GetWorld(), Start, End, FColor::Green, false, 2.0f, 0, 2.0f);
 		}
 
 		return bCanWallRun;
