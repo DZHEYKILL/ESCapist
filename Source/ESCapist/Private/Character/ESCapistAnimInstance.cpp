@@ -27,10 +27,8 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		LeftFoot = ESCapist->GetMesh()->GetBoneLocation("LeftFoot");
 
 		//Head Movement
-		FRotator ControlRot = ESCapist->GetControlRotation();
-		FRotator ActorRot = ESCapist->GetActorRotation();
-		FRotator DeltaRot = UKismetMathLibrary::NormalizedDeltaRotator(ControlRot, ActorRot);
-		LookYaw = DeltaRot.Yaw;
+		LookYaw = ESCapist->LookYaw;
+		LookPitch = ESCapist->LookPitch;
 
 		//Sprint
 		bisSprint = ESCapist->bisSprint;
@@ -52,6 +50,10 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 
 		bIsJump = ESCapist->bIsJump;
 	
+		//Weapon
+		FVector LocalVelocity = UKismetMathLibrary::InverseTransformDirection(ESCapist->GetActorTransform(), Velocity);
+		ForwardBackDirection = LocalVelocity.X;
+		RightLeftDirection = LocalVelocity.Y;
 	}
 
 }

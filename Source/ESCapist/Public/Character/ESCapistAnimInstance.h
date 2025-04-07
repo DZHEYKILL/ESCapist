@@ -58,6 +58,10 @@ public:
 	bool bIsCanBackFlip;
 
 	//Weapon
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	float ForwardBackDirection;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	float RightLeftDirection;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	bool bAimRotateLeft;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)

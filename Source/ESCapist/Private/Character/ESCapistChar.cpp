@@ -27,6 +27,7 @@ AESCapistChar::AESCapistChar()
 	//Components
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>("SpringArm");
 	SpringArm->SetupAttachment(GetMesh(),TEXT("CameraSocket"));
+	SpringArm->SocketOffset = DefaultSocketOffset;
 	SpringArm->bUsePawnControlRotation = true;
 	bUseControllerRotationYaw = false;
 
@@ -143,7 +144,7 @@ void AESCapistChar::LookUp(float AxisValue)
 	GetControlRotation();
 	GetActorRotation();
 	FRotator DeltaForAim = UKismetMathLibrary::NormalizedDeltaRotator(GetControlRotation(), GetActorRotation());
-	DeltaRot = FMath::RoundToFloat(DeltaForAim.Yaw);
+	LookYaw = FMath::RoundToFloat(DeltaForAim.Yaw);
 
 	if (bisOptionalAttack && bisMainWeaponChoose && ActorMainWeapon->WeaponType == EWeaponType::Gun)
 	{
@@ -153,19 +154,19 @@ void AESCapistChar::LookUp(float AxisValue)
 			CharacterMovement->bOrientRotationToMovement = false;
 			CharacterMovement->MaxWalkSpeed = WalkSpeed;
 		}
-		if (DeltaRot > 90.0f && bIsInAir)
+		if (LookYaw > 90.0f && bIsInAir)
 		{
 			bAimRotateRight = true;
 			CharacterMovement->bUseControllerDesiredRotation = true;
 			CharacterMovement->bOrientRotationToMovement = false;
 		}
-		if (DeltaRot < -90.0f && bIsInAir)
+		if (LookYaw < -90.0f && bIsInAir)
 		{
 			bAimRotateLeft = true;
 			CharacterMovement->bUseControllerDesiredRotation = true;
 			CharacterMovement->bOrientRotationToMovement = false;
 		}
-		if (DeltaRot == 0.0 && bIsInAir)
+		if (LookYaw == 0.0 && bIsInAir)
 		{
 
 			bAimRotateRight = false;
@@ -182,6 +183,12 @@ void AESCapistChar::LookUp(float AxisValue)
 void AESCapistChar::Turn(float AxisValue)
 {
 	AddControllerPitchInput(AxisValue);
+
+	GetControlRotation();
+	GetActorRotation();
+	FRotator DeltaForAim = UKismetMathLibrary::NormalizedDeltaRotator(GetControlRotation(), GetActorRotation());
+	LookPitch = FMath::RoundToFloat(DeltaForAim.Pitch);
+
 }
 
 void AESCapistChar::JumpStart()
