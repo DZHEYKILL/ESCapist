@@ -56,11 +56,14 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
 	bool bisSprint;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
+	bool bIsCanMove;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
 	bool bIsJump;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
 	bool bIsInAir;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
 	bool bIsCanBackFlip;
+
 
 	void MoveForward(float AxisValue);
 	void MoveRight(float AxisValue);
@@ -84,7 +87,7 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bisRightWall;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	bool bisWallRunning;
+	bool bCanWallRun;
 
 
 	//Weapon
@@ -106,12 +109,19 @@ public:
 	bool bAimRotateLeft;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	bool bAimRotateRight;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	FTimerHandle PrimaryAttackTimerHandle;
 
 	void StartMainWeaponChoose();
 	void StopMainWeaponChoose();
 
+	UFUNCTION(BlueprintCallable)
 	void StartPrimaryAttackWeapon();
+	UFUNCTION(BlueprintCallable)
 	void StopPrimaryAttackWeapon();
+	UFUNCTION(BlueprintCallable)
+	void RepeatPrimaryAttack();
+
 
 	UFUNCTION(BlueprintCallable)
 	void StartOptionalWeapon();
