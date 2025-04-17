@@ -275,15 +275,18 @@ void AESCapistChar::StopMainWeaponChoose()
 
 void AESCapistChar::StartPrimaryAttackWeapon()
 {
-	
-	bisPrimaryAttack = true;
+	if (bisOptionalAttack)
+	{
 
-	GetWorld()->GetTimerManager().SetTimer(
-		PrimaryAttackTimerHandle,
-		this,
-		&AESCapistChar::RepeatPrimaryAttack,
-		0.2f,
-		true);
+		bisPrimaryAttack = true;
+
+		GetWorld()->GetTimerManager().SetTimer(
+			PrimaryAttackTimerHandle,
+			this,
+			&AESCapistChar::RepeatPrimaryAttack,
+			0.2f,
+			true);
+	}
 	
 }
 

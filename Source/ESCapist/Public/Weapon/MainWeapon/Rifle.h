@@ -6,7 +6,7 @@
 #include "Weapon/BaseWeapon.h"
 #include "Rifle.generated.h"
 
-
+class ABullet;
 
 UCLASS()
 class ESCAPIST_API ARifle : public ABaseWeapon
@@ -16,10 +16,16 @@ class ESCAPIST_API ARifle : public ABaseWeapon
 	ARifle();
 
 	virtual void BeginPlay() override;
+public:
+
+	UPROPERTY()
+	APlayerCameraManager* CameraManager;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	TSubclassOf<ABullet> Bullet;
 
 
 	virtual void PrimaryAttack() override;
-	void RepeatPrimaryAttack();
-
 	virtual void Optional() override;
+
+
 };
