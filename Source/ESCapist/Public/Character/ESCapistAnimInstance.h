@@ -66,4 +66,10 @@ public:
 	bool bAimRotateLeft;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	bool bAimRotateRight;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	bool bIsMainWeaponChoose;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	bool bIsOptionalAttack;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	bool bIsPrimaryAttck;
 };

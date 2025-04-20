@@ -109,18 +109,27 @@ public:
 	bool bAimRotateLeft;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	bool bAimRotateRight;
+
+	//Rifle Properties
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	FTimerHandle PrimaryAttackTimerHandle;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	bool bCanAutoFire;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
+	float RifleFireRate;
 
 	void StartMainWeaponChoose();
 	void StopMainWeaponChoose();
+
 
 	UFUNCTION(BlueprintCallable)
 	void StartPrimaryAttackWeapon();
 	UFUNCTION(BlueprintCallable)
 	void StopPrimaryAttackWeapon();
 	UFUNCTION(BlueprintCallable)
-	void RepeatPrimaryAttack();
+	void StartFireTimer();
+	UFUNCTION(BlueprintCallable)
+	void AutoFireRest();
 
 
 	UFUNCTION(BlueprintCallable)

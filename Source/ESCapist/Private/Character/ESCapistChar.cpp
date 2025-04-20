@@ -23,7 +23,9 @@ AESCapistChar::AESCapistChar()
 
 	//Weapon
 	bisMainWeaponChoose = false;
-	
+	bCanAutoFire = true;
+	RifleFireRate = 0.3f;
+
 
 	//Components
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>("SpringArm");
@@ -222,12 +224,10 @@ void AESCapistChar::JumpStart()
 		{
 				bIsCanBackFlip = false;
 		}
-	//////////////////////////////////
+	
 
 	Jump();
 	bIsJump = true;
-
-	
 
 }
 
@@ -275,17 +275,12 @@ void AESCapistChar::StopMainWeaponChoose()
 
 void AESCapistChar::StartPrimaryAttackWeapon()
 {
-	if (bisOptionalAttack)
+	if (bisOptionalAttack && !GetWorld()->GetTimerManager().IsTimerActive(PrimaryAttackTimerHandle))
 	{
-
+		
 		bisPrimaryAttack = true;
+		StartFireTimer();
 
-		GetWorld()->GetTimerManager().SetTimer(
-			PrimaryAttackTimerHandle,
-			this,
-			&AESCapistChar::RepeatPrimaryAttack,
-			0.2f,
-			true);
 	}
 	
 }
@@ -293,13 +288,37 @@ void AESCapistChar::StartPrimaryAttackWeapon()
 void AESCapistChar::StopPrimaryAttackWeapon()
 {
 	bisPrimaryAttack = false;
-	GetWorld()->GetTimerManager().ClearTimer(PrimaryAttackTimerHandle);
+	
 }
 
-void AESCapistChar::RepeatPrimaryAttack()
+void AESCapistChar::StartFireTimer()
 {
-	ActorMainWeapon->PrimaryAttack();
+	if (bCanAutoFire)
+	{
+		ActorMainWeapon->PrimaryAttack();
+		bCanAutoFire = false;
+
+		GetWorld()->GetTimerManager().SetTimer(
+			PrimaryAttackTimerHandle,
+			this,
+			&AESCapistChar::AutoFireRest,
+			RifleFireRate);
+	}
+
 }
+
+void AESCapistChar::AutoFireRest()
+{
+	bCanAutoFire = true;
+	
+	if (bisPrimaryAttack)
+	{
+		StartFireTimer();
+	}
+
+}
+
+
 
 //BP Function
 void AESCapistChar::StartOptionalWeapon()

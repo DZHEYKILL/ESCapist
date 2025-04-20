@@ -54,6 +54,11 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		FVector LocalVelocity = UKismetMathLibrary::InverseTransformDirection(ESCapist->GetActorTransform(), Velocity);
 		ForwardBackDirection = LocalVelocity.X;
 		RightLeftDirection = LocalVelocity.Y;
+
+		
+		bIsMainWeaponChoose = ESCapist->bisMainWeaponChoose;
+		bIsOptionalAttack = ESCapist->bisOptionalAttack;
+		bIsPrimaryAttck = ESCapist->bisPrimaryAttack;
 	}
 
 }
