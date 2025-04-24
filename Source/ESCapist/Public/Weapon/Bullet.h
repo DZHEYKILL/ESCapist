@@ -7,6 +7,7 @@
 #include "Bullet.generated.h"
 
 class UProjectileMovementComponent;
+class UCapsuleComponent;
 
 UCLASS()
 class ESCAPIST_API ABullet : public AActor
@@ -17,8 +18,9 @@ public:
 	// Sets default values for this actor's properties
 	ABullet();
 public:
-
-	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	UCapsuleComponent* Capsule;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	UStaticMeshComponent* BulletMesh;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite ,Category = "Movement")
 	UProjectileMovementComponent* ProjectileMovement;

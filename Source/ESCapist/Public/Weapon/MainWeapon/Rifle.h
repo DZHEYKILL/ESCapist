@@ -7,6 +7,8 @@
 #include "Rifle.generated.h"
 
 class ABullet;
+class UNiagaraSystem;
+
 
 UCLASS()
 class ESCAPIST_API ARifle : public ABaseWeapon
@@ -23,6 +25,8 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	TSubclassOf<ABullet> Bullet;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Effects")
+	UNiagaraSystem* MuzzleFlashSystem;
 
 	virtual void PrimaryAttack() override;
 	virtual void Optional() override;

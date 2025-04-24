@@ -218,7 +218,7 @@ void AESCapistChar::JumpStart()
 
 		if (!HitResult.bBlockingHit)
 		{
-				bIsCanBackFlip = true;
+				bIsCanBackFlip  = true;
 		}
 		else
 		{

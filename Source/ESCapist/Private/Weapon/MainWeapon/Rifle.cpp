@@ -5,6 +5,8 @@
 #include "Weapon/WeaponComponent/WeaponComponent.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Weapon/Bullet.h"
+#include "NiagaraFunctionLibrary.h"
+#include "NiagaraSystem.h"
 
 ARifle::ARifle()
 {
@@ -34,16 +36,36 @@ void ARifle::PrimaryAttack()
 {
 	
 	UE_LOG(LogTemp, Warning, TEXT("Primary() called in Rifle %s"), *GetName());
+	
+	if (MuzzleFlashSystem)
+	{
 		
 
-	FVector Start = WeaponMesh->GetSocketLocation("Bullet_Socket");
+		FVector MuzzleLocation = WeaponMesh->GetSocketLocation("Muzzle_Socket");
+		FRotator MuzzleRotation = WeaponMesh->GetSocketRotation("Muzzle_Socket");
+
+		
+		
+		UNiagaraFunctionLibrary::SpawnSystemAttached(
+			MuzzleFlashSystem,                       
+			WeaponMesh,                               
+			"Muzzle_Socket",                      
+			FVector::ZeroVector,                     
+			FRotator::ZeroRotator,                   
+			EAttachLocation::SnapToTargetIncludingScale, 
+			true
+		);
+		
+
+	}
+
+	FVector Start = CameraManager->GetCameraLocation();
 	FVector End =  CameraManager->GetActorForwardVector() * 20'000.0f + Start ;
 	FHitResult HitResult;
 
 	FCollisionQueryParams QueryParams;
 	QueryParams.AddIgnoredActor(this);
 
-	DrawDebugLine(GetWorld(), Start, End, FColor::Green, false, 2.0f, 0, 2.0f);
 
 	bool bHit = GetWorld()->LineTraceSingleByChannel(
 		HitResult,
@@ -52,6 +74,8 @@ void ARifle::PrimaryAttack()
 		ECC_Visibility,
 		QueryParams);
 
+	DrawDebugSphere(GetWorld(), HitResult.ImpactPoint, 2.0f, 1, FColor::Red, false, 1.0f);
+
 	if (bHit)
 	{
 		FActorSpawnParameters SpawnParams;
@@ -59,7 +83,10 @@ void ARifle::PrimaryAttack()
 		SpawnParams.Owner = this;
 
 		FVector BulletLocation = WeaponMesh->GetSocketLocation("Bullet_Socket");
-		FRotator  BulletRotation = UKismetMathLibrary::FindLookAtRotation(Start, HitResult.ImpactPoint);
+		//FRotator  BulletRotation = UKismetMathLibrary::FindLookAtRotation(Start, HitResult.ImpactPoint);
+
+		FVector CorrectedDirection = (HitResult.ImpactPoint - BulletLocation).GetSafeNormal();
+		FRotator BulletRotation = CorrectedDirection.Rotation();
 
 		GetWorld()->SpawnActor<ABullet>(
 			Bullet,
@@ -69,7 +96,9 @@ void ARifle::PrimaryAttack()
 	}
 }
 
-void ARifle::Optional()
+	
+
+	void ARifle::Optional()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Optional() called in Rifle %s"), *GetName());
 
