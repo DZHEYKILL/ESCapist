@@ -103,7 +103,8 @@ public:
 	bool bisOptionalAttack;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	bool bCanOptionalRifle;
-
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	bool bReload;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	bool bAimRotateLeft;
@@ -121,7 +122,6 @@ public:
 	void StartMainWeaponChoose();
 	void StopMainWeaponChoose();
 
-
 	UFUNCTION(BlueprintCallable)
 	void StartPrimaryAttackWeapon();
 	UFUNCTION(BlueprintCallable)
@@ -131,6 +131,8 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void AutoFireRest();
 
+	UFUNCTION(BlueprintCallable)
+	void Reload();
 
 	UFUNCTION(BlueprintCallable)
 	void StartOptionalWeapon();

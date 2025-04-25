@@ -7,6 +7,7 @@
 #include "Weapon/Bullet.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
+#include "Kismet/GameplayStatics.h" 
 
 ARifle::ARifle()
 {
@@ -19,90 +20,139 @@ ARifle::ARifle()
 	Components.Add("Barrel", NULL);
 	Components.Add("Clip", NULL);
 	Components.Add("Grip", NULL);
+
+	bReload = false;
 	
 }
 void ARifle::BeginPlay()
 {
 	Super::BeginPlay();
+
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	if (PC)
 	{
 		CameraManager = PC->PlayerCameraManager;
 	}
 
+	UpdateAttributes();
 
 }
+
+float ARifle::GetComponentValue(const FString& Name)
+	{
+
+		AWeaponComponent** Component = Components.Find(Name);
+		if (Component)
+		{
+			return (*Component)->Value ;
+		}
+		else
+		{
+			return 0.0f;
+		}
+	}
+
 void ARifle::PrimaryAttack()
 {
 	
 	UE_LOG(LogTemp, Warning, TEXT("Primary() called in Rifle %s"), *GetName());
+	if (Ammo != 0.0f)
+	{
+		bReload = false;
+		Ammo--;
+		
+		if (MuzzleFlashSystem)
+		{
+		
+
+			FVector MuzzleLocation = WeaponMesh->GetSocketLocation("Muzzle_Socket");
+			FRotator MuzzleRotation = WeaponMesh->GetSocketRotation("Muzzle_Socket");
+
+		
+		
+			UNiagaraFunctionLibrary::SpawnSystemAttached(
+				MuzzleFlashSystem,                       
+				WeaponMesh,                               
+				"Muzzle_Socket",                      
+				FVector::ZeroVector,                     
+				FRotator::ZeroRotator,                   
+				EAttachLocation::SnapToTargetIncludingScale, 
+				true
+			);
+		
+			if (FireSound)
+			{
+				UGameplayStatics::PlaySoundAtLocation(GetWorld(), FireSound, MuzzleLocation);
+			}
+
+		}
+
+		FVector Start = CameraManager->GetCameraLocation();
+		FVector End =  CameraManager->GetActorForwardVector() * 20'000.0f + Start ;
+		FHitResult HitResult;
+
+		FCollisionQueryParams QueryParams;
+		QueryParams.AddIgnoredActor(this);
+
+
+		bool bHit = GetWorld()->LineTraceSingleByChannel(
+			HitResult,
+			Start,
+			End,
+			ECC_Visibility,
+			QueryParams);
+
+		DrawDebugSphere(GetWorld(), HitResult.ImpactPoint, 2.0f, 1, FColor::Red, false, 1.0f);
+
+		if (bHit)
+		{
+			FActorSpawnParameters SpawnParams;
+			SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+			SpawnParams.Owner = this;
+
+			FVector BulletLocation = WeaponMesh->GetSocketLocation("Bullet_Socket");
+			//FRotator  BulletRotation = UKismetMathLibrary::FindLookAtRotation(Start, HitResult.ImpactPoint);
+
+			FVector CorrectedDirection = (HitResult.ImpactPoint - BulletLocation).GetSafeNormal();
+			FRotator BulletRotation = CorrectedDirection.Rotation();
+
+			GetWorld()->SpawnActor<ABullet>(
+				Bullet,
+				BulletLocation,
+				BulletRotation,
+				SpawnParams);
+		}
+
+	}
+	else
+	{
+		bReload = true;
+
+		GetWorld()->GetTimerManager().SetTimer(ReloadTime,1.0f)
+		Ammo = GetComponentValue("Clip");
+	}
 	
-	if (MuzzleFlashSystem)
-	{
-		
-
-		FVector MuzzleLocation = WeaponMesh->GetSocketLocation("Muzzle_Socket");
-		FRotator MuzzleRotation = WeaponMesh->GetSocketRotation("Muzzle_Socket");
-
-		
-		
-		UNiagaraFunctionLibrary::SpawnSystemAttached(
-			MuzzleFlashSystem,                       
-			WeaponMesh,                               
-			"Muzzle_Socket",                      
-			FVector::ZeroVector,                     
-			FRotator::ZeroRotator,                   
-			EAttachLocation::SnapToTargetIncludingScale, 
-			true
-		);
-		
-
-	}
-
-	FVector Start = CameraManager->GetCameraLocation();
-	FVector End =  CameraManager->GetActorForwardVector() * 20'000.0f + Start ;
-	FHitResult HitResult;
-
-	FCollisionQueryParams QueryParams;
-	QueryParams.AddIgnoredActor(this);
-
-
-	bool bHit = GetWorld()->LineTraceSingleByChannel(
-		HitResult,
-		Start,
-		End,
-		ECC_Visibility,
-		QueryParams);
-
-	DrawDebugSphere(GetWorld(), HitResult.ImpactPoint, 2.0f, 1, FColor::Red, false, 1.0f);
-
-	if (bHit)
-	{
-		FActorSpawnParameters SpawnParams;
-		SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
-		SpawnParams.Owner = this;
-
-		FVector BulletLocation = WeaponMesh->GetSocketLocation("Bullet_Socket");
-		//FRotator  BulletRotation = UKismetMathLibrary::FindLookAtRotation(Start, HitResult.ImpactPoint);
-
-		FVector CorrectedDirection = (HitResult.ImpactPoint - BulletLocation).GetSafeNormal();
-		FRotator BulletRotation = CorrectedDirection.Rotation();
-
-		GetWorld()->SpawnActor<ABullet>(
-			Bullet,
-			BulletLocation,
-			BulletRotation,
-			SpawnParams);
-	}
 }
 
-	
-
-	void ARifle::Optional()
+void ARifle::Optional()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Optional() called in Rifle %s"), *GetName());
 
 
 }
+
+void ARifle::UpdateAttributes()
+{
+	Damage += GetComponentValue("Barrel");
+
+	FireRate = GetComponentValue("Barrel");
+
+	Ammo = GetComponentValue("Clip");
+
+	Recoil += GetComponentValue("Butt");
+
+	Recoil += GetComponentValue("Grip");
+}
+
 
 

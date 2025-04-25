@@ -15,7 +15,8 @@ public:
 	// Sets default values for this actor's properties
 	AWeaponComponent();
 
-	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "ValueForAttribute")
+	float Value;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "WeaponComponent")
 	UStaticMeshComponent* StaticMesh;

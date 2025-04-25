@@ -72,4 +72,6 @@ public:
 	bool bIsOptionalAttack;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bIsPrimaryAttck;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	bool bReload;
 };

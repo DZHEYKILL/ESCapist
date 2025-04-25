@@ -24,7 +24,6 @@ AESCapistChar::AESCapistChar()
 	//Weapon
 	bisMainWeaponChoose = false;
 	bCanAutoFire = true;
-	RifleFireRate = 0.3f;
 
 
 	//Components
@@ -57,6 +56,7 @@ void AESCapistChar::BeginPlay()
 {
 	Super::BeginPlay();
 
+	RifleFireRate = ActorMainWeapon->FireRate;
 	
 	
 }
@@ -111,6 +111,8 @@ void AESCapistChar::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 	PlayerInputComponent->BindAction("MainWeaponChoose", IE_Pressed, this, &AESCapistChar::StartMainWeaponChoose);
 	PlayerInputComponent->BindAction("MainWeaponChoose", IE_Released, this, &AESCapistChar::StopMainWeaponChoose);
 
+	PlayerInputComponent->BindAction("Reload", IE_Pressed, this, &AESCapistChar::Reload);
+	PlayerInputComponent->BindAction("Reload", IE_Released, this, &AESCapistChar::Reload);
 	
 }
 
@@ -273,9 +275,11 @@ void AESCapistChar::StopMainWeaponChoose()
 	//bisMainWeaponChoose = false;
 }
 
+
+
 void AESCapistChar::StartPrimaryAttackWeapon()
 {
-	if (bisOptionalAttack && !GetWorld()->GetTimerManager().IsTimerActive(PrimaryAttackTimerHandle))
+	if (bisOptionalAttack && !GetWorld()->GetTimerManager().IsTimerActive(PrimaryAttackTimerHandle) && ActorMainWeapon->Ammo != 0.0f)
 	{
 		
 		bisPrimaryAttack = true;
@@ -302,7 +306,7 @@ void AESCapistChar::StartFireTimer()
 			PrimaryAttackTimerHandle,
 			this,
 			&AESCapistChar::AutoFireRest,
-			RifleFireRate);
+			ActorMainWeapon->FireRate);
 	}
 
 }
@@ -311,6 +315,8 @@ void AESCapistChar::AutoFireRest()
 {
 	bCanAutoFire = true;
 	
+	bReload = ActorMainWeapon->bReload;
+
 	if (bisPrimaryAttack)
 	{
 		StartFireTimer();
@@ -318,7 +324,10 @@ void AESCapistChar::AutoFireRest()
 
 }
 
-
+void AESCapistChar::Reload()
+{
+	bReload = true;
+}
 
 //BP Function
 void AESCapistChar::StartOptionalWeapon()

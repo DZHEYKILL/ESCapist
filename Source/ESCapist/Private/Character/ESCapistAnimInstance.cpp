@@ -59,6 +59,7 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		bIsMainWeaponChoose = ESCapist->bisMainWeaponChoose;
 		bIsOptionalAttack = ESCapist->bisOptionalAttack;
 		bIsPrimaryAttck = ESCapist->bisPrimaryAttack;
+		bReload = ESCapist->bReload;
 	}
 
 }

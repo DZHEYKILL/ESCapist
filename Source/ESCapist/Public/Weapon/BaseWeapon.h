@@ -59,9 +59,23 @@ public:
 	TMap<FString, AWeaponComponent*> Components;
 
 
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	bool bReload;
+
+	//Attributes
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Attributes")
+	float Damage;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Attributes")
+	float FireRate;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Attributes")
+	float Ammo;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Attributes")
+	float Recoil;
 
 	virtual void PrimaryAttack() PURE_VIRTUAL(ABaseWeapon::PrimaryAttack, );
 
 	virtual void Optional() PURE_VIRTUAL(ABaseWeapon::Optional, );
 
+	UFUNCTION(BlueprintCallable)
+	virtual void UpdateAttributes() PURE_VIRTUAL(ABaseWeapon::UpdateAttributes, );
 };
