@@ -55,7 +55,9 @@ float ARifle::GetComponentValue(const FString& Name)
 void ARifle::PrimaryAttack()
 {
 	
-	UE_LOG(LogTemp, Warning, TEXT("Primary() called in Rifle %s"), *GetName());
+	//UE_LOG(LogTemp, Warning, TEXT("Primary() called in Rifle %s"), *GetName());
+
+
 	if (Ammo != 0.0f)
 	{
 		bReload = false;
@@ -126,10 +128,7 @@ void ARifle::PrimaryAttack()
 	}
 	else
 	{
-		bReload = true;
-
-		GetWorld()->GetTimerManager().SetTimer(ReloadTime,1.0f)
-		Ammo = GetComponentValue("Clip");
+		Reload();
 	}
 	
 }
@@ -152,6 +151,22 @@ void ARifle::UpdateAttributes()
 	Recoil += GetComponentValue("Butt");
 
 	Recoil += GetComponentValue("Grip");
+}
+
+void ARifle::Reload()
+{
+	bReload = true;
+
+	FTimerDelegate TimerDel;
+	TimerDel.BindLambda([this]()
+		{
+			Ammo = GetComponentValue("Clip");
+			bReload = false;
+		});
+
+	GetWorld()->GetTimerManager().SetTimer(ReloadTimer, TimerDel, 1.0f, false);
+
+	
 }
 
 

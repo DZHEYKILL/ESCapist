@@ -78,4 +78,6 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	virtual void UpdateAttributes() PURE_VIRTUAL(ABaseWeapon::UpdateAttributes, );
+
+	virtual void Reload() PURE_VIRTUAL(ABaseWeapon::UpdateAttributes, );
 };

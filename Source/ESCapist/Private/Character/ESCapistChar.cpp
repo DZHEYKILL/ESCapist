@@ -279,7 +279,7 @@ void AESCapistChar::StopMainWeaponChoose()
 
 void AESCapistChar::StartPrimaryAttackWeapon()
 {
-	if (bisOptionalAttack && !GetWorld()->GetTimerManager().IsTimerActive(PrimaryAttackTimerHandle) && ActorMainWeapon->Ammo != 0.0f)
+	if (bisOptionalAttack && !GetWorld()->GetTimerManager().IsTimerActive(PrimaryAttackTimerHandle) && !ActorMainWeapon->bReload)
 	{
 		
 		bisPrimaryAttack = true;
@@ -315,7 +315,7 @@ void AESCapistChar::AutoFireRest()
 {
 	bCanAutoFire = true;
 	
-	bReload = ActorMainWeapon->bReload;
+	
 
 	if (bisPrimaryAttack)
 	{
@@ -326,7 +326,7 @@ void AESCapistChar::AutoFireRest()
 
 void AESCapistChar::Reload()
 {
-	bReload = true;
+	ActorMainWeapon->Reload();
 }
 
 //BP Function

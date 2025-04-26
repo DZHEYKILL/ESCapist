@@ -34,13 +34,16 @@ public:
 	UPROPERTY(EditDefaultsOnly, Category = "Weapon|FX")
 	USoundBase* FireSound;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
-	FTimerHandle ReloadTime;
+	FTimerHandle ReloadTimer;
+
 
 	virtual void PrimaryAttack() override;
 	virtual void Optional() override;
 
 	
 	virtual void UpdateAttributes() override;
+
+	virtual void Reload() override;
 
 	float GetComponentValue(const FString& Name);
 
