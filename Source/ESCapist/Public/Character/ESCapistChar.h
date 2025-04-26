@@ -63,8 +63,9 @@ public:
 	bool bIsInAir;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
 	bool bIsCanBackFlip;
+	
 
-
+	//Movement
 	void MoveForward(float AxisValue);
 	void MoveRight(float AxisValue);
 

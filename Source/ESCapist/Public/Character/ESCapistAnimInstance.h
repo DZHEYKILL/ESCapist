@@ -26,19 +26,31 @@ public:
 	FVector RightFoot;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	FVector LeftFoot;
+
+	//Movement
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	float Direction;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	FVector Velocity;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	float ZVelocity;
-
-
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	float Speed;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	bool bIsInAir;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	bool bIsJump;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	bool bisSprint;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	bool bIsCanBackFlip;
 	//Look Around
 	UPROPERTY(BlueprintReadOnly, Category = "AimOffset")
 	float LookYaw;
 	UPROPERTY(BlueprintReadOnly, Category = "AimOffset")
 	float LookPitch;
 
-	//
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	float Direction;
 	
 	//WallRunning
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
@@ -46,16 +58,6 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	bool bisRightWallRun;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	float Speed;
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	bool bIsInAir;
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	bool bIsJump;
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	bool bisSprint;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-	bool bIsCanBackFlip;
 
 	//Weapon
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
@@ -74,4 +76,6 @@ public:
 	bool bIsPrimaryAttck;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bReload;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	float Ammo;
 };

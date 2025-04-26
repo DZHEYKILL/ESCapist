@@ -18,7 +18,7 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		ActorLocation = ESCapist->GetActorLocation();
 
 		//Velocity X/Y
-		FVector Velocity = ESCapist->GetVelocity();
+		Velocity = ESCapist->GetVelocity();
 		Velocity.Z = 0;
 		Speed = Velocity.Size();
 
@@ -49,7 +49,7 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		bisRightWallRun = ESCapist->bisRightWall;
 
 		bIsJump = ESCapist->bIsJump;
-	
+		
 		//Weapon
 		FVector LocalVelocity = UKismetMathLibrary::InverseTransformDirection(ESCapist->GetActorTransform(), Velocity);
 		ForwardBackDirection = LocalVelocity.X;
@@ -63,6 +63,7 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		if (ESCapist->ActorMainWeapon)
 		{
 			bReload = ESCapist->ActorMainWeapon->bReload;
+			Ammo = ESCapist->ActorMainWeapon->Ammo;
 		}
 
 	}

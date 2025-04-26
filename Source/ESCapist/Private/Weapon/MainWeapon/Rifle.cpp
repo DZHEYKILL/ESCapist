@@ -65,12 +65,19 @@ void ARifle::PrimaryAttack()
 		
 		if (MuzzleFlashSystem)
 		{
-		
+			//Take Muzzle Socket from barrel comp;
+			AWeaponComponent** Component = Components.Find("Barrel");
 
-			FVector MuzzleLocation = WeaponMesh->GetSocketLocation("Muzzle_Socket");
-			FRotator MuzzleRotation = WeaponMesh->GetSocketRotation("Muzzle_Socket");
+			if (Component)
+			{
+				
+				FVector MuzzleLocation = WeaponMesh->GetSocketLocation("Muzzle_Socket");
+				FRotator MuzzleRotation = WeaponMesh->GetSocketRotation("Muzzle_Socket");
 
-		
+			}
+
+
+			
 		
 			UNiagaraFunctionLibrary::SpawnSystemAttached(
 				MuzzleFlashSystem,                       
@@ -157,6 +164,16 @@ void ARifle::Reload()
 {
 	bReload = true;
 
+	float ReloadTime;
+
+	if (Ammo == 0.0f)
+	{
+		ReloadTime = 1.5f;
+	}
+	else
+	{
+		ReloadTime = 1.0f;
+	}
 	FTimerDelegate TimerDel;
 	TimerDel.BindLambda([this]()
 		{
@@ -164,7 +181,7 @@ void ARifle::Reload()
 			bReload = false;
 		});
 
-	GetWorld()->GetTimerManager().SetTimer(ReloadTimer, TimerDel, 1.0f, false);
+	GetWorld()->GetTimerManager().SetTimer(ReloadTimer, TimerDel, ReloadTime, false);
 
 	
 }

@@ -95,8 +95,6 @@ void AESCapistChar::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 	PlayerInputComponent->BindAxis("LookUp", this, &AESCapistChar::LookUp);
 	PlayerInputComponent->BindAxis("Turn", this, &AESCapistChar::Turn);
 
-
-
 	PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &AESCapistChar::JumpStart);
 	PlayerInputComponent->BindAction("Jump", IE_Released, this, &AESCapistChar::JumpStop);
 
@@ -274,8 +272,6 @@ void AESCapistChar::StopMainWeaponChoose()
 {
 	//bisMainWeaponChoose = false;
 }
-
-
 
 void AESCapistChar::StartPrimaryAttackWeapon()
 {
