@@ -70,6 +70,7 @@ void AESCapistChar::Tick(float DeltaTime)
 
 	bIsInAir = CharacterMovement->IsFalling();
 
+
 	
 	//leftWall
 	if (!bisRightWall)
@@ -263,6 +264,41 @@ void AESCapistChar::SprintStop()
 	}
 }
 
+bool AESCapistChar::CoolDown(float CoolDownTime)
+{
+	
+	FTimerHandle CoolDownTimer;
+
+	GetWorld()->GetTimerManager().SetTimer(
+		CoolDownTimer,
+		this,
+		&AESCapistChar::CoolDownReadyFunc,
+		CoolDownTime,
+		true);
+
+	return bCoolDown;
+}
+
+void AESCapistChar::CoolDownReadyFunc()
+{
+	bCoolDown = true;
+
+	FTimerHandle ResetTimer;
+	GetWorld()->GetTimerManager().SetTimer(
+		ResetTimer,                 
+		this,                        
+		&AESCapistChar::CoolDownReset,  
+		0.01f,                        
+		false                        
+	);
+	
+}
+
+void AESCapistChar::CoolDownReset()
+{
+	bCoolDown = false;
+}
+
 void AESCapistChar::StartMainWeaponChoose()
 {
 	//bisMainWeaponChoose = true;
@@ -295,8 +331,12 @@ void AESCapistChar::StartFireTimer()
 {
 	if (bCanAutoFire)
 	{
-		ActorMainWeapon->PrimaryAttack();
 		bCanAutoFire = false;
+
+		ActorMainWeapon->PrimaryAttack();
+
+		AddControllerPitchInput(ActorMainWeapon->Recoil);
+		AddControllerYawInput(FMath::RandRange(ActorMainWeapon->Recoil, ActorMainWeapon->Recoil * -1.0f));
 
 		GetWorld()->GetTimerManager().SetTimer(
 			PrimaryAttackTimerHandle,
@@ -310,6 +350,7 @@ void AESCapistChar::StartFireTimer()
 void AESCapistChar::AutoFireRest()
 {
 	bCanAutoFire = true;
+
 	
 	
 
@@ -394,7 +435,7 @@ void AESCapistChar::Interact()
 	}
 }
 
-bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float RightLeftVelocity, float LaunchVelocity)
+bool AESCapistChar::WallRunningSystem(float TraceDrct, float LaunchDrct, float RightLeftVelocity, float LaunchVelocity)
 {
 	bCanWallRun = false;
 
@@ -417,8 +458,11 @@ bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float R
 			QueryParams     
 		);
 
+		
+
 		if (AActor* HitActor = HitResult.GetActor())
 		{
+
 			bCanWallRun = HitActor->IsA(AStaticMeshActor::StaticClass()) && bHit && bIsInAir && CharacterMovement->Velocity.Z <= 200.0f;
 
 			if (bCanWallRun)
@@ -426,7 +470,6 @@ bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float R
 
 				FVector WallNormal = HitResult.ImpactNormal;
 				FVector WallLocation = HitResult.ImpactPoint;
-
 
 				FRotator Rotation = WallNormal.Rotation();
 				float fYawWallRun = Rotation.Yaw + TraceDrct;
@@ -442,8 +485,6 @@ bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float R
 				CharacterMovement->GravityScale = 0.3f;
 				CharacterMovement->Velocity = FVector(WallRunVelocity.X, WallRunVelocity.Y, CharacterMovement->Velocity.Z);
 
-				DrawDebugLine(GetWorld(), GetActorForwardVector(), WallRunVelocity, FColor::Red, false, 2.0f, 0, 2.0f);
-
 				if (bIsJump )
 				{
 					FVector LaunchMath = GetActorRightVector() * RightLeftVelocity * LaunchDrct + GetActorForwardVector();
@@ -454,7 +495,6 @@ bool AESCapistChar::WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float R
 		}
 		if (!bCanWallRun)
 		{
-
 			CharacterMovement->GravityScale = 1.0f;
 			//DrawDebugLine(GetWorld(), Start, End, FColor::Green, false, 2.0f, 0, 2.0f);
 		}

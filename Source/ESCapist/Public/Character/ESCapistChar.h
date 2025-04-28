@@ -82,7 +82,7 @@ public:
 	
 	//WallRunning
 	UFUNCTION(BlueprintCallable)
-	bool WallRunningSystem(int32 TraceDrct, int32 LaunchDrct, float RightLeftVelocity, float LaunchVelocity);
+	bool WallRunningSystem(float TraceDrct, float LaunchDrct, float RightLeftVelocity, float LaunchVelocity);
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bisLeftWall;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
@@ -111,6 +111,14 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	bool bAimRotateRight;
 
+	//Abilities
+	UFUNCTION(BlueprintCallable)
+	bool CoolDown(float CoolDownTime);
+	UFUNCTION(BlueprintCallable)
+	void CoolDownReadyFunc();
+	void CoolDownReset();
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	bool bCoolDown;
 	//Rifle Properties
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	FTimerHandle PrimaryAttackTimerHandle;
@@ -126,9 +134,9 @@ public:
 	void StartPrimaryAttackWeapon();
 	UFUNCTION(BlueprintCallable)
 	void StopPrimaryAttackWeapon();
-	UFUNCTION(BlueprintCallable)
+	UFUNCTION()
 	void StartFireTimer();
-	UFUNCTION(BlueprintCallable)
+	UFUNCTION()
 	void AutoFireRest();
 
 	UFUNCTION(BlueprintCallable)

@@ -34,6 +34,8 @@ void ARifle::BeginPlay()
 		CameraManager = PC->PlayerCameraManager;
 	}
 
+
+
 	UpdateAttributes();
 
 }
@@ -70,29 +72,27 @@ void ARifle::PrimaryAttack()
 
 			if (Component)
 			{
+				FVector MuzzleLocation = (*Component)->StaticMesh->GetSocketLocation("Muzzle_Socket");
+				FRotator MuzzleRotation = (*Component)->StaticMesh->GetSocketRotation("Muzzle_Socket");
+
+				UNiagaraFunctionLibrary::SpawnSystemAttached(
+					MuzzleFlashSystem,                       
+					(*Component)->StaticMesh,
+					"Muzzle_Socket",                      
+					FVector::ZeroVector,                     
+					FRotator::ZeroRotator,
+					EAttachLocation::SnapToTargetIncludingScale, 
+					true
+				);
 				
-				FVector MuzzleLocation = WeaponMesh->GetSocketLocation("Muzzle_Socket");
-				FRotator MuzzleRotation = WeaponMesh->GetSocketRotation("Muzzle_Socket");
 
+				if (FireSound)
+				{
+					UGameplayStatics::PlaySoundAtLocation(GetWorld(), FireSound, MuzzleLocation);
+				}
 			}
-
-
-			
+				
 		
-			UNiagaraFunctionLibrary::SpawnSystemAttached(
-				MuzzleFlashSystem,                       
-				WeaponMesh,                               
-				"Muzzle_Socket",                      
-				FVector::ZeroVector,                     
-				FRotator::ZeroRotator,                   
-				EAttachLocation::SnapToTargetIncludingScale, 
-				true
-			);
-		
-			if (FireSound)
-			{
-				UGameplayStatics::PlaySoundAtLocation(GetWorld(), FireSound, MuzzleLocation);
-			}
 
 		}
 
@@ -120,8 +120,6 @@ void ARifle::PrimaryAttack()
 			SpawnParams.Owner = this;
 
 			FVector BulletLocation = WeaponMesh->GetSocketLocation("Bullet_Socket");
-			//FRotator  BulletRotation = UKismetMathLibrary::FindLookAtRotation(Start, HitResult.ImpactPoint);
-
 			FVector CorrectedDirection = (HitResult.ImpactPoint - BulletLocation).GetSafeNormal();
 			FRotator BulletRotation = CorrectedDirection.Rotation();
 
@@ -130,7 +128,30 @@ void ARifle::PrimaryAttack()
 				BulletLocation,
 				BulletRotation,
 				SpawnParams);
+
+			AActor* Shell = GetWorld()->SpawnActor<AActor>(
+				BullerFired,
+				BulletLocation,
+				WeaponMesh->GetSocketRotation("Bullet_Socket"),
+				SpawnParams);
+
+			if (Shell)
+			{
+				
+
+				UStaticMeshComponent* ShellMeshComponent = Shell->FindComponentByClass<UStaticMeshComponent>();
+
+				if (ShellMeshComponent)
+				{
+					FVector ImpulseDrct = WeaponMesh->GetSocketRotation("Bullet_Socket").Quaternion().GetRightVector() * 150.0f;
+
+					ShellMeshComponent->AddImpulse(ImpulseDrct, NAME_None, true);
+				}
+
+			}
 		}
+
+		
 
 	}
 	else
@@ -155,9 +176,7 @@ void ARifle::UpdateAttributes()
 
 	Ammo = GetComponentValue("Clip");
 
-	Recoil += GetComponentValue("Butt");
-
-	Recoil += GetComponentValue("Grip");
+	Recoil = GetComponentValue("Butt") + GetComponentValue("Grip");
 }
 
 void ARifle::Reload()

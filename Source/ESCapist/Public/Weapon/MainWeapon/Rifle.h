@@ -28,6 +28,8 @@ public:
 	APlayerCameraManager* CameraManager;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	TSubclassOf<ABullet> Bullet;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TSubclassOf<AActor> BullerFired;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Effects")
 	UNiagaraSystem* MuzzleFlashSystem;
@@ -35,7 +37,6 @@ public:
 	USoundBase* FireSound;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	FTimerHandle ReloadTimer;
-
 
 	virtual void PrimaryAttack() override;
 	virtual void Optional() override;
