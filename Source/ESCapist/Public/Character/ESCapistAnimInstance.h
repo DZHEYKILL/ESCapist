@@ -3,7 +3,10 @@
 
 #include "CoreMinimal.h"
 #include "Animation/AnimInstance.h"
+#include "Weapon/BaseWeapon.h"
 #include "ESCapistAnimInstance.generated.h"
+
+
 
 
 UCLASS()
@@ -60,6 +63,8 @@ public:
 
 
 	//Weapon
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	EWeaponType WeaponType;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	float ForwardBackDirection;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)

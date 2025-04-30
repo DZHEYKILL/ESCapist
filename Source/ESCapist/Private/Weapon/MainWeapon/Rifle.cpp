@@ -11,7 +11,7 @@
 
 ARifle::ARifle()
 {
-	WeaponName = "M4";
+	WeaponName = "Rifle";
 	WeaponType = EWeaponType::Gun;
 	WeaponSlot = EWeaponSlot::Main;
 
@@ -170,7 +170,7 @@ void ARifle::Optional()
 
 void ARifle::UpdateAttributes()
 {
-	Damage += GetComponentValue("Barrel");
+	Damage = GetComponentValue("Barrel");
 
 	FireRate = GetComponentValue("Barrel");
 

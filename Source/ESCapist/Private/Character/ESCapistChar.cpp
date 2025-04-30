@@ -10,6 +10,7 @@
 #include "GameFramework/Actor.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Math/UnrealMathUtility.h"
+#include "Kismet/GameplayStatics.h"
 
 // Sets default values
 AESCapistChar::AESCapistChar()
@@ -25,6 +26,8 @@ AESCapistChar::AESCapistChar()
 	bisMainWeaponChoose = false;
 	bCanAutoFire = true;
 
+	//Abilities
+	SlowMotionDuration = 2.0f;
 
 	//Components
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>("SpringArm");
@@ -36,6 +39,23 @@ AESCapistChar::AESCapistChar()
 
 	Camera = CreateDefaultSubobject<UCameraComponent>("Camera");
 	Camera->SetupAttachment(SpringArm);
+
+	//PostProccess
+
+	SlowMoPostProcessSettings.bOverride_VignetteIntensity = true;
+	SlowMoPostProcessSettings.VignetteIntensity = 0.6f;
+	SlowMoPostProcessSettings.bOverride_ColorSaturation = true;
+	SlowMoPostProcessSettings.ColorSaturation = FVector4(0.5f, 0.5f, 0.8f, 1.0f);
+
+	SlowMoPostProcessSettings.bOverride_SceneColorTint = true;
+	//SlowMoPostProcessSettings.SceneColorTint = FLinearColor(1.0f, 1.0f, 1.5f);
+
+	SlowMoPostProcessSettings.bOverride_MotionBlurAmount = true;
+	SlowMoPostProcessSettings.MotionBlurAmount = 1.0f;
+	SlowMoPostProcessSettings.bOverride_MotionBlurMax = true;
+	SlowMoPostProcessSettings.MotionBlurMax = 100.0f;
+	SlowMoPostProcessSettings.bOverride_MotionBlurPerObjectSize = true;
+	SlowMoPostProcessSettings.MotionBlurPerObjectSize = 100.0f;
 
 	CharacterMovement = GetCharacterMovement();
 	CharacterMovement->bOrientRotationToMovement = true;
@@ -56,8 +76,39 @@ void AESCapistChar::BeginPlay()
 {
 	Super::BeginPlay();
 
-	RifleFireRate = ActorMainWeapon->FireRate;
-	
+
+	FActorSpawnParameters SpawnParams;
+	SpawnParams.Owner = this;
+	SpawnParams.Instigator = GetInstigator();
+
+	ActorMainWeapon = GetWorld()->SpawnActor<ABaseWeapon>(
+		RefMainWeapon,
+		GetActorLocation(),
+		GetActorRotation(),
+		SpawnParams);
+
+	if (ActorMainWeapon)
+	{
+		RifleFireRate = ActorMainWeapon->FireRate;
+		//ActorMainWeapon->WeaponName + FString("_SpineSocket");
+
+		ActorMainWeapon->AttachToComponent(
+				GetMesh(), 
+				FAttachmentTransformRules(EAttachmentRule::SnapToTarget, 
+				EAttachmentRule::SnapToTarget, 
+				EAttachmentRule::KeepRelative, 
+				true), 
+				FName(ActorMainWeapon->WeaponName + FString("_SpineSocket")));
+	}
+	else
+	{
+		ActorMainWeapon = GetWorld()->SpawnActor<ABaseWeapon>(
+			RefMainWeapon,
+			GetActorLocation(),
+			GetActorRotation(),
+			SpawnParams);
+	}
+
 	
 }
 
@@ -226,7 +277,6 @@ void AESCapistChar::JumpStart()
 				bIsCanBackFlip = false;
 		}
 	
-
 	Jump();
 	bIsJump = true;
 
@@ -264,39 +314,30 @@ void AESCapistChar::SprintStop()
 	}
 }
 
-bool AESCapistChar::CoolDown(float CoolDownTime)
+void AESCapistChar::SlowMotion(float Alpha)
 {
-	
-	FTimerHandle CoolDownTimer;
 
-	GetWorld()->GetTimerManager().SetTimer(
-		CoolDownTimer,
-		this,
-		&AESCapistChar::CoolDownReadyFunc,
-		CoolDownTime,
-		true);
+	float DelayLerp = FMath::Lerp(1.0f, 0.3f, Alpha);
+	float PostProccessLerp = FMath::Lerp(0.0f, 1.0f, Alpha);
 
-	return bCoolDown;
+	GetWorld()->GetWorldSettings()->SetTimeDilation(DelayLerp);
+	UGameplayStatics::SetGlobalPitchModulation(GetWorld(), DelayLerp, 0.0f);
+
+	Camera->PostProcessSettings = SlowMoPostProcessSettings;
+
+	Camera->SetPostProcessBlendWeight(PostProccessLerp);
+
 }
 
-void AESCapistChar::CoolDownReadyFunc()
+void AESCapistChar::Blink(float Alpha)
 {
-	bCoolDown = true;
+	GetActorLocation();
+	CharacterMovement->GetLastInputVector() * 30.0f;
 
-	FTimerHandle ResetTimer;
-	GetWorld()->GetTimerManager().SetTimer(
-		ResetTimer,                 
-		this,                        
-		&AESCapistChar::CoolDownReset,  
-		0.01f,                        
-		false                        
-	);
-	
-}
+	FVector NewLoc = FMath::Lerp(GetActorLocation(), CharacterMovement->GetLastInputVector() * 30.0f + GetActorLocation(), Alpha);
 
-void AESCapistChar::CoolDownReset()
-{
-	bCoolDown = false;
+	SetActorLocation(NewLoc);
+
 }
 
 void AESCapistChar::StartMainWeaponChoose()
@@ -329,7 +370,7 @@ void AESCapistChar::StopPrimaryAttackWeapon()
 
 void AESCapistChar::StartFireTimer()
 {
-	if (bCanAutoFire)
+	if (bCanAutoFire && !ActorMainWeapon->bReload)
 	{
 		bCanAutoFire = false;
 

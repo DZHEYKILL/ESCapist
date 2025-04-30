@@ -6,7 +6,7 @@
 ASword::ASword() 
 {
 
-	WeaponName = "Katana";
+	WeaponName = "Sword";
 	WeaponType = EWeaponType::Melee;
 	WeaponSlot = EWeaponSlot::Main;
 

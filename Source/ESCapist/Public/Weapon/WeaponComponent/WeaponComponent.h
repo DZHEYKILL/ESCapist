@@ -22,6 +22,6 @@ public:
 	UStaticMeshComponent* StaticMesh;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "WeaponComponent")
-	FString SocketName;
+	FName SocketName;
 
 };

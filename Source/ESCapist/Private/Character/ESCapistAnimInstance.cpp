@@ -4,7 +4,8 @@
 #include "Character/ESCapistChar.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/KismetMathLibrary.h"
-#include "Weapon/BaseWeapon.h"
+
+
 
 void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 {
@@ -55,13 +56,13 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		ForwardBackDirection = LocalVelocity.X;
 		RightLeftDirection = LocalVelocity.Y;
 
-		
 		bIsMainWeaponChoose = ESCapist->bisMainWeaponChoose;
 		bIsOptionalAttack = ESCapist->bisOptionalAttack;
 		bIsPrimaryAttck = ESCapist->bisPrimaryAttack;
 
 		if (ESCapist->ActorMainWeapon)
 		{
+			WeaponType = ESCapist->ActorMainWeapon->WeaponType;
 			bReload = ESCapist->ActorMainWeapon->bReload;
 			Ammo = ESCapist->ActorMainWeapon->Ammo;
 		}

@@ -42,7 +42,10 @@ public:
 	//Camera
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
 	FVector DefaultSocketOffset = FVector(0.0f, 75.0f, 0.0f);
-
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FPostProcessSettings DefaultPostProcessSettings;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FPostProcessSettings SlowMoPostProcessSettings;
 
 	//Movement
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
@@ -55,7 +58,8 @@ public:
 	float SprintSpeed;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
 	bool bisSprint;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
+	//Testil v printah potom ubrat ReadOnly
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Movement")
 	bool bIsCanMove;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
 	bool bIsJump;
@@ -113,12 +117,19 @@ public:
 
 	//Abilities
 	UFUNCTION(BlueprintCallable)
-	bool CoolDown(float CoolDownTime);
-	UFUNCTION(BlueprintCallable)
-	void CoolDownReadyFunc();
-	void CoolDownReset();
+	void SlowMotion(float Alpha);
+	UPROPERTY(EditDefaultsOnly,BlueprintReadWrite)
+	float SlowMotionDuration;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-	bool bCoolDown;
+	float SlowMotionCoolDownf;
+
+	UFUNCTION(BlueprintCallable)
+	void Blink(float Alpha);
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	float BlinkDuration;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	float BlinkCoolDown;
+
 	//Rifle Properties
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	FTimerHandle PrimaryAttackTimerHandle;
