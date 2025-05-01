@@ -62,7 +62,7 @@ void ARifle::PrimaryAttack()
 
 	if (Ammo != 0.0f)
 	{
-		bReload = false;
+		//bReload = false;
 		Ammo--;
 		
 		if (MuzzleFlashSystem)

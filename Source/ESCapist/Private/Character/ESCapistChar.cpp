@@ -21,6 +21,7 @@ AESCapistChar::AESCapistChar()
 	bIsCanMove = true;
 	WalkSpeed = 180.0f;
 	SprintSpeed = 540.0f;
+	
 
 	//Weapon
 	bisMainWeaponChoose = false;
@@ -76,6 +77,11 @@ void AESCapistChar::BeginPlay()
 {
 	Super::BeginPlay();
 
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (PC)
+	{
+		CameraManager = PC->PlayerCameraManager;
+	}
 
 	FActorSpawnParameters SpawnParams;
 	SpawnParams.Owner = this;
@@ -121,18 +127,23 @@ void AESCapistChar::Tick(float DeltaTime)
 
 	bIsInAir = CharacterMovement->IsFalling();
 
-
+	FovScale = CharacterMovement->Velocity.Size() > 400.0f;
+	
 	
 	//leftWall
 	if (!bisRightWall)
 	{
-	bisLeftWall = WallRunningSystem(-90.0f, 90.0f, 4.0f, 250.0f);
+		bisLeftWall = WallRunningSystem(-90.0f, 90.0f, 4.0f, 250.0f);
+		
 	}
 	//RightWall
 	if (!bisLeftWall)
 	{
-	bisRightWall = WallRunningSystem(90.0f, -90.0f, 4.0f, 250.0f);
+		bisRightWall = WallRunningSystem(90.0f, -90.0f, 4.0f, 250.0f);
+			
 	}
+	
+	CoveringSystem();
 
 }
 
@@ -416,7 +427,9 @@ void AESCapistChar::StartOptionalWeapon()
 		
 		ActorMainWeapon->Optional();
 		bisOptionalAttack = true;
-		
+
+		ZoomCamera = true;
+		RightViewPoint = false;
 		
 		
 	};
@@ -443,6 +456,7 @@ void AESCapistChar::StopOptionalWeapon()
 		CharacterMovement->bUseControllerDesiredRotation = false;
 		CharacterMovement->bOrientRotationToMovement = true;
 		
+		ZoomCamera = false;
 	}
 
 
@@ -510,6 +524,10 @@ bool AESCapistChar::WallRunningSystem(float TraceDrct, float LaunchDrct, float R
 			if (bCanWallRun)
 			{
 
+				if (TraceDrct == 90.0f)
+				{
+					RightViewPoint = true;
+				}
 				FVector WallNormal = HitResult.ImpactNormal;
 				FVector WallLocation = HitResult.ImpactPoint;
 
@@ -532,12 +550,15 @@ bool AESCapistChar::WallRunningSystem(float TraceDrct, float LaunchDrct, float R
 					FVector LaunchMath = GetActorRightVector() * RightLeftVelocity * LaunchDrct + GetActorForwardVector();
 					FVector Launch = FVector(LaunchMath.X, LaunchMath.Y, LaunchVelocity);
 					LaunchCharacter(Launch, false, false);
+					
+				
 				}
 			}
 		}
 		if (!bCanWallRun)
 		{
 			CharacterMovement->GravityScale = 1.0f;
+			RightViewPoint = false;
 			//DrawDebugLine(GetWorld(), Start, End, FColor::Green, false, 2.0f, 0, 2.0f);
 		}
 
@@ -547,4 +568,212 @@ bool AESCapistChar::WallRunningSystem(float TraceDrct, float LaunchDrct, float R
 	return bCanWallRun;
 
 }
+
+FVector AESCapistChar::RoundVector(FVector VectorToRound, int NumberOfRound)
+{
+	if (NumberOfRound == 0)
+	{
+		
+		return VectorToRound;
+	}
+
+	float X = FMath::RoundToFloat(VectorToRound.X / NumberOfRound) * NumberOfRound;
+	float Y = FMath::RoundToFloat(VectorToRound.Y / NumberOfRound) * NumberOfRound;
+	float Z = FMath::RoundToFloat(VectorToRound.Z / NumberOfRound) * NumberOfRound;
+
+	return FVector(X, Y, Z);
+}
+
+void AESCapistChar::Cover(float Alpha)
+{
+	if (!bIsInAir)
+	{
+
+		FVector TraceStartTop = GetActorLocation() + FVector(0.0f, 0.0f, 100.0f);
+
+		FVector TraceEndTop = CameraManager->GetActorForwardVector();
+		TraceEndTop.Z = 0.0f;
+		TraceEndTop = TraceEndTop * 300.0f;
+		TraceEndTop = TraceStartTop + TraceEndTop;
+
+		FHitResult HitResultTop;
+
+		FCollisionQueryParams QueryParams;
+		QueryParams.AddIgnoredActor(this);
+
+		bool bHitTop = GetWorld()->LineTraceSingleByChannel(
+			HitResultTop,
+			TraceStartTop,
+			TraceEndTop,
+			ECC_Visibility,
+			QueryParams
+		);
+		DrawDebugLine(GetWorld(), TraceStartTop, TraceEndTop, FColor::Green, false, 2.0f, 0, 2.0f);
+
+		FHitResult HitResultDown;
+
+		FVector TraceStartDown = GetActorLocation() - FVector(0.0f, 0.0f, 25.0f);
+
+		FVector TraceEndDown = CameraManager->GetActorForwardVector();
+		TraceEndDown.Z = 0.0f;
+		TraceEndDown = TraceEndDown * 300.0f;
+		TraceEndDown = TraceStartDown + TraceEndDown;
+
+		bool bHitDown = GetWorld()->LineTraceSingleByChannel(
+			HitResultDown,
+			TraceStartDown,
+			TraceEndDown,
+			ECC_Visibility,
+			QueryParams
+		);
+	 
+		DrawDebugLine(GetWorld(), TraceStartDown, TraceEndDown, FColor::Green, false, 2.0f, 0, 2.0f);
+
+		float DistanceTop = FMath::RoundToInt(HitResultTop.Distance / 50.f) * 50;
+		float DistanceDown = FMath::RoundToInt(HitResultDown.Distance / 50.f) * 50;
+
+		bCanCover = bHitTop && bHitDown && DistanceTop == DistanceDown && !bIsInAir;
+
+		if (bCanCover)
+		{
+			FVector TargetLocation = HitResultTop.ImpactPoint - TraceEndTop;
+			TargetLocation.Normalize();
+			TargetLocation = TargetLocation * -40;
+			TargetLocation = HitResultTop.ImpactPoint - TargetLocation;
+			TargetLocation.Z = GetActorLocation().Z;
+			FVector LocationToSet = FMath::Lerp(GetActorLocation(), TargetLocation, Alpha);
+
+			SetActorLocation(LocationToSet);
+
+			FRotator Rotation = FRotationMatrix::MakeFromX(HitResultTop.ImpactNormal).Rotator();
+			FRotator RotationToSet = FMath::Lerp(GetActorRotation(), Rotation, Alpha);
+
+			SetActorRotation(RotationToSet);
+
+			if (SetActorRotation(RotationToSet))
+			{
+
+				bIsCovering = true;
+
+			}
+			else
+			{
+				bIsCovering = false;
+			}
+		}
+	}
+}
+
+void AESCapistChar::CoveringSystem()
+{
+	if (bIsCovering)
+	{
+		CharacterMovement->bOrientRotationToMovement = false;
+		CharacterMovement->bUseControllerDesiredRotation = false;
+
+
+		FVector TraceStart = GetActorLocation() + FVector(0.0f, 0.0f, 25.0f);
+		FVector TraceEnd = GetActorForwardVector() * -70.0f + TraceStart;
+
+		FHitResult HitResult;
+		FCollisionQueryParams QueryParams;
+		QueryParams.AddIgnoredActor(this);
+
+		bool bHit = GetWorld()->LineTraceSingleByChannel(
+			HitResult,
+			TraceStart,
+			TraceEnd,
+			ECC_Visibility,
+			QueryParams
+		);
+
+		DrawDebugLine(GetWorld(), TraceStart, TraceEnd, FColor::Red, false, 2.0f, 0, 2.0f);
+
+
+		//FVector RoundedInputVector = CharacterMovement->GetLastInputVector() * 70.0f + (GetActorLocation() + FVector(0.0f, 0.0f, 50.0f));
+
+		FVector RoundedInputVector = RoundVector(CharacterMovement->GetLastInputVector() * 70.0f + (GetActorLocation() + FVector(0.0f, 0.0f, 50.0f)), 60);
+		FVector RoundedForwardVector = RoundVector((GetActorLocation() + FVector(0.0f, 0.0f, 25.0f)) + (GetActorForwardVector() * 70.0f), 60);
+
+		RightCoverWallPick = CoveringWallForPick(50.0f);
+		LeftCoverWallPick = CoveringWallForPick(-30.0f);
+
+		bool bUnCover = RoundedInputVector == RoundedForwardVector || !bHit;
+
+			if (bUnCover)
+			{
+				bIsCovering = false;
+				bCanPickRightWall = false;
+				bCanPickLeftWall = false;
+				CharacterMovement->SetMovementMode(MOVE_Walking);
+			}
+			if (!bUnCover)
+			{
+
+				CharacterMovement->SetPlaneConstraintEnabled(true);
+				CharacterMovement->SetPlaneConstraintNormal(HitResult.ImpactNormal);
+
+			}
+	}
+	if (!bIsCovering)
+	{
+
+		CharacterMovement->bOrientRotationToMovement = true;
+		CharacterMovement->SetPlaneConstraintEnabled(false);
+
+	}
+}
+
+FVector AESCapistChar::CoveringWallForPick(float Position)
+{
+
+	FVector TraceStartVector = GetActorLocation() + FVector(0.0f, 0.0f, 50.0f) + (GetActorRightVector() * Position);
+	FVector TraceEndVector = GetActorForwardVector() * -70.0f + TraceStartVector;
+
+	FHitResult HitResult;
+	FCollisionQueryParams QueryParams;
+	QueryParams.AddIgnoredActor(this);
+
+	bool bHit = GetWorld()->LineTraceSingleByChannel(
+		HitResult,
+		TraceStartVector,
+		TraceEndVector,
+		ECC_Visibility,
+		QueryParams
+	);
+
+	DrawDebugLine(GetWorld(), TraceStartVector, TraceEndVector, FColor::Green, false, 2.0f, 0, 2.0f);
+
+
+	FVector RoundedStart = RoundVector(TraceStartVector, 150);
+	FVector RoundedInput = RoundVector(CharacterMovement->GetLastInputVector() * 70.f + (GetActorLocation() + FVector(0.0f, 0.0f, 50.0f)), 150);
+
+	bool bCanPick = !bHit && RoundedStart == RoundedInput && !bisOptionalAttack;
+
+	if (bCanPick)
+	{
+		CharacterMovement->DisableMovement();
+	}
+	if (!bCanPick)
+	{
+		CharacterMovement->SetMovementMode(MOVE_Walking);
+		
+	}
+		if (Position == 50.0f && !bHit)
+		{
+			bCanPickRightWall = true;
+			bCanPickLeftWall = false;
+			RightViewPoint = true;
+		}
+		if (Position == -30.0f && !bHit)
+		{
+			bCanPickRightWall = false;
+			bCanPickLeftWall = true;
+			RightViewPoint = false;
+		}
+
+	return TraceStartVector;
+
+}
+
 

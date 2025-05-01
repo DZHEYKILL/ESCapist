@@ -40,12 +40,21 @@ public:
 	float DeltaTimeVar;
 	
 	//Camera
+	UPROPERTY()
+	APlayerCameraManager* CameraManager;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Camera")
 	FVector DefaultSocketOffset = FVector(0.0f, 75.0f, 0.0f);
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FPostProcessSettings DefaultPostProcessSettings;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FPostProcessSettings SlowMoPostProcessSettings;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool ZoomCamera;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool RightViewPoint;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool FovScale;
 
 	//Movement
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
@@ -94,7 +103,30 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bCanWallRun;
 
+	//Covering
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Covering")
+	bool bCanCover;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Covering")
+	bool bIsCovering;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Covering")
+	bool bCanPickRightWall;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Covering")
+	bool bCanPickLeftWall;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Covering")
+	FVector CenterCoverWallTraceStart;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Covering")
+	FVector RightCoverWallPick;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Covering")
+	FVector LeftCoverWallPick;
 
+	UFUNCTION(BlueprintCallable)
+	FVector RoundVector(FVector VectorToRound, int NumberOfRound);
+	UFUNCTION(BlueprintCallable)
+	void Cover(float Alpha);
+	UFUNCTION(BlueprintCallable)
+	void CoveringSystem();
+	UFUNCTION(BlueprintCallable)
+	FVector CoveringWallForPick(float Position);
 	//Weapon
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
 	ABaseWeapon* ActorMainWeapon;
