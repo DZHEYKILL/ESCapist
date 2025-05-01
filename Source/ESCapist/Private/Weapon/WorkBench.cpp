@@ -49,7 +49,11 @@ void AWorkBench::SetWeapon(TSubclassOf<ABaseWeapon> WeaponToSet)
 }
 void AWorkBench::SetComponent(FString ComponentNameToSet, TSubclassOf<AWeaponComponent> ComponentToSet)
 {
-	ActorMainWeapon = ESCapistChar->ActorMainWeapon;
+	if (ESCapistChar)
+	{
+		ActorMainWeapon = ESCapistChar->ActorMainWeapon;
+
+	}
 
 	if (ActorMainWeapon)
 	{

@@ -439,7 +439,8 @@ void AESCapistChar::StopOptionalWeapon()
 	if (bisMainWeaponChoose && ActorMainWeapon->WeaponType == EWeaponType::Gun)
 	{
 		
-		bUseControllerRotationYaw = false;
+		//bUseControllerRotationYaw = false;
+		CharacterMovement->bUseControllerDesiredRotation = false;
 		CharacterMovement->bOrientRotationToMovement = true;
 		
 	}
