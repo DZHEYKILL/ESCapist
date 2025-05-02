@@ -51,6 +51,10 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 
 		bIsJump = ESCapist->bIsJump;
 		
+		//Cover 
+		StartCover = ESCapist->bCanCover;
+		Covering = ESCapist->bIsCovering;
+
 		//Weapon
 		FVector LocalVelocity = UKismetMathLibrary::InverseTransformDirection(ESCapist->GetActorTransform(), Velocity);
 		ForwardBackDirection = LocalVelocity.X;

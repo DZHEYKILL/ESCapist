@@ -48,6 +48,12 @@ public:
 	bool bisSprint;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	bool bIsCanBackFlip;
+
+	//Cover 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	bool StartCover;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	bool Covering;
 	//Look Around
 	UPROPERTY(BlueprintReadOnly, Category = "AimOffset")
 	float LookYaw;

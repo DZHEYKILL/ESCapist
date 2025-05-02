@@ -690,13 +690,17 @@ void AESCapistChar::CoveringSystem()
 		DrawDebugLine(GetWorld(), TraceStart, TraceEnd, FColor::Red, false, 2.0f, 0, 2.0f);
 
 
-		//FVector RoundedInputVector = CharacterMovement->GetLastInputVector() * 70.0f + (GetActorLocation() + FVector(0.0f, 0.0f, 50.0f));
+		
 
-		FVector RoundedInputVector = RoundVector(CharacterMovement->GetLastInputVector() * 70.0f + (GetActorLocation() + FVector(0.0f, 0.0f, 50.0f)), 60);
-		FVector RoundedForwardVector = RoundVector((GetActorLocation() + FVector(0.0f, 0.0f, 25.0f)) + (GetActorForwardVector() * 70.0f), 60);
+		FVector RoundedInputVector = RoundVector(CharacterMovement->GetLastInputVector() * 70.0f + (GetActorLocation() + FVector(0.0f, 0.0f, 50.0f)), 10);
+		FVector RoundedForwardVector = RoundVector((GetActorLocation() + FVector(0.0f, 0.0f, 75.0f)) + (GetActorForwardVector() * 70.0f), 10);
 
-		RightCoverWallPick = CoveringWallForPick(50.0f);
-		LeftCoverWallPick = CoveringWallForPick(-30.0f);
+		RoundedInputVector.Z = 0.0f;
+		RoundedForwardVector.Z = 0.0f;
+
+
+		RightCoverWallPick = CoveringWallForPick(70.0f);
+		LeftCoverWallPick = CoveringWallForPick(-70.0f);
 
 		bool bUnCover = RoundedInputVector == RoundedForwardVector || !bHit;
 
@@ -745,8 +749,13 @@ FVector AESCapistChar::CoveringWallForPick(float Position)
 	DrawDebugLine(GetWorld(), TraceStartVector, TraceEndVector, FColor::Green, false, 2.0f, 0, 2.0f);
 
 
-	FVector RoundedStart = RoundVector(TraceStartVector, 150);
-	FVector RoundedInput = RoundVector(CharacterMovement->GetLastInputVector() * 70.f + (GetActorLocation() + FVector(0.0f, 0.0f, 50.0f)), 150);
+	FVector RoundedStart = RoundVector(TraceStartVector, 50);
+	FVector RoundedInput = RoundVector(CharacterMovement->GetLastInputVector() * 70.f + (GetActorLocation() + FVector(0.0f, 0.0f, 50.0f)), 50);
+
+
+	UE_LOG(LogTemp, Warning, TEXT("RoundedStart: %s"), *RoundedStart.ToString());
+	UE_LOG(LogTemp, Error, TEXT("RoundedInput: %s"), *RoundedInput.ToString());
+
 
 	bool bCanPick = !bHit && RoundedStart == RoundedInput && !bisOptionalAttack;
 
@@ -759,13 +768,13 @@ FVector AESCapistChar::CoveringWallForPick(float Position)
 		CharacterMovement->SetMovementMode(MOVE_Walking);
 		
 	}
-		if (Position == 50.0f && !bHit)
+		if (Position == 70.0f && !bHit)
 		{
 			bCanPickRightWall = true;
 			bCanPickLeftWall = false;
 			RightViewPoint = true;
 		}
-		if (Position == -30.0f && !bHit)
+		if (Position == -70.0f && !bHit)
 		{
 			bCanPickRightWall = false;
 			bCanPickLeftWall = true;
@@ -777,3 +786,4 @@ FVector AESCapistChar::CoveringWallForPick(float Position)
 }
 
 
+//попа н€шка крамбл куки тинкий  
