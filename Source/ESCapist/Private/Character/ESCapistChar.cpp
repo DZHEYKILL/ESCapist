@@ -133,17 +133,20 @@ void AESCapistChar::Tick(float DeltaTime)
 	//leftWall
 	if (!bisRightWall)
 	{
-		bisLeftWall = WallRunningSystem(-90.0f, 90.0f, 4.0f, 250.0f);
+		bisLeftWall = WallRunningSystem(-90.0f, 60.0f, 5.0f, 300.0f);
 		
 	}
 	//RightWall
 	if (!bisLeftWall)
 	{
-		bisRightWall = WallRunningSystem(90.0f, -90.0f, 4.0f, 250.0f);
+		bisRightWall = WallRunningSystem(90.0f, -60.0f, 5.0f, 300.0f);
 			
 	}
 	
-	CoveringSystem();
+	/*
+		CoveringSystem();
+	
+	*/
 
 }
 
@@ -290,7 +293,7 @@ void AESCapistChar::JumpStart()
 	
 	Jump();
 	bIsJump = true;
-
+	bRandomBool = FMath::RandBool();
 }
 
 void AESCapistChar::JumpStop()
@@ -542,7 +545,7 @@ bool AESCapistChar::WallRunningSystem(float TraceDrct, float LaunchDrct, float R
 				SetActorLocation(NewLocation);
 
 				FVector WallRunVelocity = GetActorForwardVector() * 500;
-				CharacterMovement->GravityScale = 0.3f;
+				CharacterMovement->GravityScale = 0.2f;
 				CharacterMovement->Velocity = FVector(WallRunVelocity.X, WallRunVelocity.Y, CharacterMovement->Velocity.Z);
 
 				if (bIsJump )

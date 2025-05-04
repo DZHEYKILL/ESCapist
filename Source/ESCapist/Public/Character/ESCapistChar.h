@@ -67,8 +67,8 @@ public:
 	float SprintSpeed;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
 	bool bisSprint;
-	//Testil v printah potom ubrat ReadOnly
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Movement")
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
 	bool bIsCanMove;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
 	bool bIsJump;
@@ -76,7 +76,8 @@ public:
 	bool bIsInAir;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
 	bool bIsCanBackFlip;
-	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
+	bool bRandomBool;
 
 	//Movement
 	void MoveForward(float AxisValue);
