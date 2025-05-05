@@ -133,13 +133,13 @@ void AESCapistChar::Tick(float DeltaTime)
 	//leftWall
 	if (!bisRightWall)
 	{
-		bisLeftWall = WallRunningSystem(-90.0f, 60.0f, 5.0f, 300.0f);
+		bisLeftWall = WallRunningSystem(-90.0f, 90.0f, 3.5f, 500.0f);
 		
 	}
 	//RightWall
 	if (!bisLeftWall)
 	{
-		bisRightWall = WallRunningSystem(90.0f, -60.0f, 5.0f, 300.0f);
+		bisRightWall = WallRunningSystem(90.0f, -90.0f, 3.5f, 500.0f);
 			
 	}
 	
@@ -366,12 +366,27 @@ void AESCapistChar::StopMainWeaponChoose()
 
 void AESCapistChar::StartPrimaryAttackWeapon()
 {
-	if (bisOptionalAttack && !GetWorld()->GetTimerManager().IsTimerActive(PrimaryAttackTimerHandle) && !ActorMainWeapon->bReload)
-	{
-		
-		bisPrimaryAttack = true;
-		StartFireTimer();
 
+	switch (ActorMainWeapon->WeaponType)
+	{
+	case  EWeaponType::Gun:
+
+		if (bisOptionalAttack && !GetWorld()->GetTimerManager().IsTimerActive(PrimaryAttackTimerHandle) && !ActorMainWeapon->bReload)
+		{
+
+			bisPrimaryAttack = true;
+			StartFireTimer();
+
+		}
+		break;
+
+	case EWeaponType::Melee:
+
+		bisPrimaryAttack = true;
+		ActorMainWeapon->PrimaryAttack();
+
+	default:
+		break;
 	}
 	
 }
