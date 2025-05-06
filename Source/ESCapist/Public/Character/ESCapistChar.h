@@ -67,7 +67,9 @@ public:
 	float SprintSpeed;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
 	bool bisSprint;
-	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
+	float JumpVelocity;
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
 	bool bIsCanMove;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Movement")
@@ -94,6 +96,13 @@ public:
 
 	void Interact();
 	
+	void AimAssist();
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "AimAssist")
+	bool bAimAssist;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "AimAssist")
+	float AimAssistStrength;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "AimAssist")
+	TSubclassOf<AActor> EnemyClassRef;
 	//WallRunning
 	UFUNCTION(BlueprintCallable)
 	bool WallRunningSystem(float TraceDrct, float LaunchDrct, float RightLeftVelocity, float LaunchVelocity);

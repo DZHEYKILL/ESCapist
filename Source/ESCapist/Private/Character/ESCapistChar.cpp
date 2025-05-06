@@ -21,7 +21,9 @@ AESCapistChar::AESCapistChar()
 	bIsCanMove = true;
 	WalkSpeed = 180.0f;
 	SprintSpeed = 540.0f;
-	
+	JumpVelocity = 550.0f;
+	AimAssistStrength = 20.0f;
+	bAimAssist = false;
 
 	//Weapon
 	bisMainWeaponChoose = false;
@@ -29,6 +31,7 @@ AESCapistChar::AESCapistChar()
 
 	//Abilities
 	SlowMotionDuration = 2.0f;
+	SlowMotionCoolDownf = 5.0f;
 
 	//Components
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>("SpringArm");
@@ -58,9 +61,11 @@ AESCapistChar::AESCapistChar()
 	SlowMoPostProcessSettings.bOverride_MotionBlurPerObjectSize = true;
 	SlowMoPostProcessSettings.MotionBlurPerObjectSize = 100.0f;
 
+	//CharacterMovement
 	CharacterMovement = GetCharacterMovement();
 	CharacterMovement->bOrientRotationToMovement = true;
 	CharacterMovement->MaxWalkSpeed = WalkSpeed;
+	CharacterMovement->JumpZVelocity = JumpVelocity;
 	CharacterMovement->MaxAcceleration = 500.0f;
 	CharacterMovement->BrakingDecelerationWalking = 800.0f;
 	CharacterMovement->BrakingFriction = 0.4f;
@@ -129,17 +134,20 @@ void AESCapistChar::Tick(float DeltaTime)
 
 	FovScale = CharacterMovement->Velocity.Size() > 400.0f;
 	
+	AimAssist();
 	
 	//leftWall
 	if (!bisRightWall)
 	{
-		bisLeftWall = WallRunningSystem(-90.0f, 90.0f, 4.0f, 300.0f);
+
+		bisLeftWall = WallRunningSystem(-90.0f, 80.0f, 4.0f, JumpVelocity - 100.0f);
 		
 	}
 	//RightWall
 	if (!bisLeftWall)
 	{
-		bisRightWall = WallRunningSystem(90.0f, -90.0f, 4.0f, 300.0f);
+
+		bisRightWall = WallRunningSystem(90.0f, -80.0f, 4.0f, JumpVelocity - 100.0f);
 			
 	}
 	
@@ -209,14 +217,26 @@ void AESCapistChar::MoveRight(float AxisValue)
 
 void AESCapistChar::LookUp(float AxisValue)
 {
-	AddControllerYawInput(AxisValue);
+	AddControllerPitchInput(AxisValue);
 
 	GetControlRotation();
 	GetActorRotation();
 	FRotator DeltaForAim = UKismetMathLibrary::NormalizedDeltaRotator(GetControlRotation(), GetActorRotation());
 	LookYaw = FMath::RoundToFloat(DeltaForAim.Yaw);
 
-	if (bisOptionalAttack && bisMainWeaponChoose && ActorMainWeapon->WeaponType == EWeaponType::Gun)
+	
+}
+
+void AESCapistChar::Turn(float AxisValue)
+{
+	AddControllerYawInput(AxisValue);
+
+	GetControlRotation();
+	GetActorRotation();
+	FRotator DeltaForAim = UKismetMathLibrary::NormalizedDeltaRotator(GetControlRotation(), GetActorRotation());
+	LookPitch = FMath::RoundToFloat(DeltaForAim.Pitch);
+
+	if (bisOptionalAttack && bisMainWeaponChoose)
 	{
 		if (!bIsInAir)
 		{
@@ -246,19 +266,6 @@ void AESCapistChar::LookUp(float AxisValue)
 
 		}
 	}
-
-	
-}
-
-void AESCapistChar::Turn(float AxisValue)
-{
-	AddControllerPitchInput(AxisValue);
-
-	GetControlRotation();
-	GetActorRotation();
-	FRotator DeltaForAim = UKismetMathLibrary::NormalizedDeltaRotator(GetControlRotation(), GetActorRotation());
-	LookPitch = FMath::RoundToFloat(DeltaForAim.Pitch);
-
 }
 
 void AESCapistChar::JumpStart()
@@ -290,7 +297,7 @@ void AESCapistChar::JumpStart()
 		{
 				bIsCanBackFlip = false;
 		}
-	
+	CharacterMovement->JumpZVelocity = JumpVelocity;
 	Jump();
 	bIsJump = true;
 	bRandomBool = FMath::RandBool();
@@ -388,7 +395,7 @@ void AESCapistChar::StartPrimaryAttackWeapon()
 			ActorMainWeapon->PrimaryAttack();
 
 		}
-
+		break;
 	default:
 		break;
 	}
@@ -444,47 +451,55 @@ void AESCapistChar::Reload()
 	}
 }
 
-//BP Function
 void AESCapistChar::StartOptionalWeapon()
 {
 
-	if (bisMainWeaponChoose && ActorMainWeapon->WeaponType == EWeaponType::Gun)
+	switch (ActorMainWeapon->WeaponType)
 	{
-		
+	case  EWeaponType::Gun:
+
 		ActorMainWeapon->Optional();
 		bisOptionalAttack = true;
 
 		ZoomCamera = true;
 		RightViewPoint = false;
-		
-		
-	};
+		break;
 
-	if (bisMainWeaponChoose && ActorMainWeapon->WeaponType == EWeaponType::Melee)
-	{
-		
-		///////
+	case EWeaponType::Melee:
 
+		bisOptionalAttack = true;
+
+		break;
+	default:
+		break;
 	}
 
 }
 
-//BP Function
 void AESCapistChar::StopOptionalWeapon()
 {
 	bisOptionalAttack = false;
 
-
-	if (bisMainWeaponChoose && ActorMainWeapon->WeaponType == EWeaponType::Gun)
+	switch (ActorMainWeapon->WeaponType)
 	{
+	case  EWeaponType::Gun:
+
 		
-		//bUseControllerRotationYaw = false;
 		CharacterMovement->bUseControllerDesiredRotation = false;
 		CharacterMovement->bOrientRotationToMovement = true;
-		
-		ZoomCamera = false;
-	}
 
+		ZoomCamera = false;
+		break;
+
+	case EWeaponType::Melee:
+
+		CharacterMovement->bUseControllerDesiredRotation = false;
+		CharacterMovement->bOrientRotationToMovement = true;
+
+		break;
+	default:
+		break;
+	}
 
 }
 
@@ -513,6 +528,49 @@ void AESCapistChar::Interact()
 		{
 			// Вызываем правильный метод через Execute_Interact
 			IInteractable::Execute_Interact(HitActor, this);
+		}
+	}
+}
+
+void AESCapistChar::AimAssist()
+{
+	if (bAimAssist)
+	{
+
+		if (bisOptionalAttack)
+		{
+			CameraManager->GetCameraLocation();
+			CameraManager->GetActorForwardVector();
+
+			FVector TraceStart = CameraManager->GetActorForwardVector() * 100 + CameraManager->GetCameraLocation();
+			FVector TraceEnd = CameraManager->GetActorForwardVector() * 10'000 + TraceStart;
+
+			FHitResult HitResult;
+
+			FCollisionQueryParams QueryParams;
+			QueryParams.AddIgnoredActor(this);
+
+			bool bHit = GetWorld()->SweepSingleByChannel(
+				HitResult,
+				TraceStart,
+				TraceEnd,
+				FQuat::Identity,
+				ECC_Visibility,
+				FCollisionShape::MakeSphere(40.0f),
+				QueryParams);
+
+			//Change on enemy c++ class in future
+			if (HitResult.GetActor() && HitResult.GetActor()->GetClass() == EnemyClassRef)
+			{
+				CameraManager->GetCameraLocation();
+				FVector EnemyLocation = HitResult.GetActor()->GetActorLocation();
+				EnemyLocation.Z = EnemyLocation.Z + 50.0f;
+
+				FRotator TargetRotation = UKismetMathLibrary::FindLookAtRotation(CameraManager->GetCameraLocation(), EnemyLocation);
+
+				FRotator NewRotation = FMath::RInterpTo(Controller->GetControlRotation(), TargetRotation, DeltaTimeVar, AimAssistStrength);
+				Controller->SetControlRotation(NewRotation);
+			}
 		}
 	}
 }
