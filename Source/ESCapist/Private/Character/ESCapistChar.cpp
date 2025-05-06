@@ -133,13 +133,13 @@ void AESCapistChar::Tick(float DeltaTime)
 	//leftWall
 	if (!bisRightWall)
 	{
-		bisLeftWall = WallRunningSystem(-90.0f, 90.0f, 3.5f, 500.0f);
+		bisLeftWall = WallRunningSystem(-90.0f, 90.0f, 4.0f, 300.0f);
 		
 	}
 	//RightWall
 	if (!bisLeftWall)
 	{
-		bisRightWall = WallRunningSystem(90.0f, -90.0f, 3.5f, 500.0f);
+		bisRightWall = WallRunningSystem(90.0f, -90.0f, 4.0f, 300.0f);
 			
 	}
 	
@@ -382,8 +382,12 @@ void AESCapistChar::StartPrimaryAttackWeapon()
 
 	case EWeaponType::Melee:
 
-		bisPrimaryAttack = true;
-		ActorMainWeapon->PrimaryAttack();
+		if (bisMainWeaponChoose)
+		{
+			bisPrimaryAttack = true;
+			ActorMainWeapon->PrimaryAttack();
+
+		}
 
 	default:
 		break;
@@ -433,7 +437,11 @@ void AESCapistChar::AutoFireRest()
 
 void AESCapistChar::Reload()
 {
-	ActorMainWeapon->Reload();
+	if (ActorMainWeapon->WeaponType == EWeaponType::Gun)
+	{
+		ActorMainWeapon->Reload();
+
+	}
 }
 
 //BP Function
@@ -559,8 +567,8 @@ bool AESCapistChar::WallRunningSystem(float TraceDrct, float LaunchDrct, float R
 				FVector NewLocation = FVector(DistanceToWallVector.X, DistanceToWallVector.Y, GetActorLocation().Z);
 				SetActorLocation(NewLocation);
 
-				FVector WallRunVelocity = GetActorForwardVector() * 500;
-				CharacterMovement->GravityScale = 0.2f;
+				FVector WallRunVelocity = GetActorForwardVector() * SprintSpeed;
+				CharacterMovement->GravityScale = 0.3f;
 				CharacterMovement->Velocity = FVector(WallRunVelocity.X, WallRunVelocity.Y, CharacterMovement->Velocity.Z);
 
 				if (bIsJump )
