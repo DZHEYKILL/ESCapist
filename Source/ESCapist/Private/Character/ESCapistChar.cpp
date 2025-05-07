@@ -44,6 +44,8 @@ AESCapistChar::AESCapistChar()
 	Camera = CreateDefaultSubobject<UCameraComponent>("Camera");
 	Camera->SetupAttachment(SpringArm);
 
+	DefaultFov = 80.0f;
+
 	//PostProccess
 
 	SlowMoPostProcessSettings.bOverride_VignetteIntensity = true;

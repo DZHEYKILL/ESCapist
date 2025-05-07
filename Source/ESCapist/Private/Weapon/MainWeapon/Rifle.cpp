@@ -96,13 +96,13 @@ void ARifle::PrimaryAttack()
 
 		}
 
-		FVector Start = CameraManager->GetCameraLocation();
+		FVector Start = CameraManager->GetCameraLocation() + CameraManager->GetActorForwardVector() * 100.0f;
 		FVector End =  CameraManager->GetActorForwardVector() * 20'000.0f + Start ;
 		FHitResult HitResult;
 
 		FCollisionQueryParams QueryParams;
 		QueryParams.AddIgnoredActor(this);
-
+		
 
 		bool bHit = GetWorld()->LineTraceSingleByChannel(
 			HitResult,
