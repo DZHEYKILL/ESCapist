@@ -1,5 +1,6 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
+#include "Components/CapsuleComponent.h"
 #include "Enemy/BaseEnemy.h"
 
 
@@ -11,7 +12,7 @@ ABaseEnemy::ABaseEnemy()
 
     //Variables
     HitPoints = 100.0f;
-
+    bIsAlive = true;
 
 	PhysicalAnimation = CreateDefaultSubobject<UPhysicalAnimationComponent>(TEXT("PhysicalAnimation"));
 	PhysicalAnimation->SetSkeletalMeshComponent(GetMesh());
@@ -27,6 +28,8 @@ ABaseEnemy::ABaseEnemy()
 void ABaseEnemy::BeginPlay()
 {
 	Super::BeginPlay();
+
+    bIsAlive = true;
 
 	OnTakePointDamage.AddDynamic(this, &ABaseEnemy::OnMyPointDamage);
 }
@@ -63,11 +66,11 @@ void ABaseEnemy::OnMyPointDamage(
     const UDamageType* DamageType,
     AActor* DamageCauser)
 {
-    UE_LOG(LogTemp, Warning, TEXT("BoneIndex for '%s'"), *BoneName.ToString());
+    
     if (BoneName == FName("head"))
     {
         HitPoints = HitPoints - Damage * 100.0f;
-        UE_LOG(LogTemp, Warning, TEXT("IN HEAD! %f"), Damage);
+       
     }
     else
     {
@@ -85,8 +88,11 @@ void ABaseEnemy::OnMyPointDamage(
     }
     if (HitPoints <= 0.0f)
     {
+        bIsAlive = false;
         PhysicalAnimation->ApplyPhysicalAnimationSettings(FName("pelvis"), PhysAnimSettings);
         GetMesh()->SetSimulatePhysics(true);
+        GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Visibility, ECR_Ignore);
+        GetMesh()->SetCollisionResponseToChannel(ECC_Visibility, ECR_Ignore);
     }
 
 }

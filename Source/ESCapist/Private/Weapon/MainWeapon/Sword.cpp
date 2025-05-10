@@ -23,3 +23,5 @@ void ASword::Optional()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Optional() called in Sword %s"), *GetName());
 }
+
+

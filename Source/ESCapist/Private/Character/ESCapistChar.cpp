@@ -11,6 +11,8 @@
 #include "Kismet/KismetMathLibrary.h"
 #include "Math/UnrealMathUtility.h"
 #include "Kismet/GameplayStatics.h"
+#include "Enemy/BaseEnemy.h"
+#include "GameFramework/DamageType.h" 
 
 // Sets default values
 AESCapistChar::AESCapistChar()
@@ -20,7 +22,7 @@ AESCapistChar::AESCapistChar()
 	//Movement
 	bIsCanMove = true;
 	WalkSpeed = 180.0f;
-	SprintSpeed = 540.0f;
+	SprintSpeed = 550.0f;
 	JumpVelocity = 550.0f;
 	AimAssistStrength = 20.0f;
 	bAimAssist = false;
@@ -33,6 +35,8 @@ AESCapistChar::AESCapistChar()
 	SlowMotionDuration = 2.0f;
 	SlowMotionCoolDownf = 5.0f;
 
+
+	
 	//Components
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>("SpringArm");
 	SpringArm->SetupAttachment(GetMesh(),TEXT("CameraSocket"));
@@ -112,6 +116,8 @@ void AESCapistChar::BeginPlay()
 				EAttachmentRule::KeepRelative, 
 				true), 
 				FName(ActorMainWeapon->WeaponName + FString("_SpineSocket")));
+
+		UpdateSwordAttributes();
 	}
 	else
 	{
@@ -122,7 +128,7 @@ void AESCapistChar::BeginPlay()
 			SpawnParams);
 	}
 
-	
+
 }
 
 // Called every frame
@@ -179,7 +185,7 @@ void AESCapistChar::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 
 	PlayerInputComponent->BindAction("Interaction", IE_Pressed, this, &AESCapistChar::Interact);
 
-	PlayerInputComponent->BindAction("PrimaryAttack", IE_Pressed, this, &AESCapistChar::StartPrimaryAttackWeapon);
+	//PlayerInputComponent->BindAction("PrimaryAttack", IE_Pressed, this, &AESCapistChar::StartPrimaryAttackWeapon);
 	PlayerInputComponent->BindAction("PrimaryAttack", IE_Released, this, &AESCapistChar::StopPrimaryAttackWeapon);
 
 	PlayerInputComponent->BindAction("MainWeaponChoose", IE_Pressed, this, &AESCapistChar::StartMainWeaponChoose);
@@ -375,33 +381,36 @@ void AESCapistChar::StopMainWeaponChoose()
 
 void AESCapistChar::StartPrimaryAttackWeapon()
 {
-
-	switch (ActorMainWeapon->WeaponType)
+	if (bisMainWeaponChoose)
 	{
-	case  EWeaponType::Gun:
 
-		if (bisOptionalAttack && !GetWorld()->GetTimerManager().IsTimerActive(PrimaryAttackTimerHandle) && !ActorMainWeapon->bReload)
+		switch (ActorMainWeapon->WeaponType)
 		{
+		case  EWeaponType::Gun:
 
-			bisPrimaryAttack = true;
-			StartFireTimer();
+			if (bisOptionalAttack && !GetWorld()->GetTimerManager().IsTimerActive(PrimaryAttackTimerHandle) && !ActorMainWeapon->bReload)
+			{
 
+				bisPrimaryAttack = true;
+				StartFireTimer();
+
+			}
+			break;
+
+		case EWeaponType::Melee:
+
+			if (bisMainWeaponChoose)
+			{
+			
+				bisPrimaryAttack = true;
+				ActorMainWeapon->PrimaryAttack();
+			}
+			break;
+		default:
+			break;
 		}
-		break;
-
-	case EWeaponType::Melee:
-
-		if (bisMainWeaponChoose)
-		{
-			bisPrimaryAttack = true;
-			ActorMainWeapon->PrimaryAttack();
-
-		}
-		break;
-	default:
-		break;
-	}
 	
+	}
 }
 
 void AESCapistChar::StopPrimaryAttackWeapon()
@@ -455,25 +464,28 @@ void AESCapistChar::Reload()
 
 void AESCapistChar::StartOptionalWeapon()
 {
-
-	switch (ActorMainWeapon->WeaponType)
+	if (bisMainWeaponChoose)
 	{
-	case  EWeaponType::Gun:
+		switch (ActorMainWeapon->WeaponType)
+		{
+		case  EWeaponType::Gun:
 
-		ActorMainWeapon->Optional();
-		bisOptionalAttack = true;
+			ActorMainWeapon->Optional();
+			bisOptionalAttack = true;
 
-		ZoomCamera = true;
-		RightViewPoint = false;
-		break;
+			ZoomCamera = true;
+			RightViewPoint = false;
+			break;
 
-	case EWeaponType::Melee:
+		case EWeaponType::Melee:
 
-		bisOptionalAttack = true;
+			bisOptionalAttack = true;
 
-		break;
-	default:
-		break;
+			break;
+		default:
+			break;
+		}
+
 	}
 
 }
@@ -505,6 +517,22 @@ void AESCapistChar::StopOptionalWeapon()
 
 }
 
+void AESCapistChar::UpdateSwordAttributes()
+{
+	if (ActorMainWeapon->WeaponType == EWeaponType::Melee)
+	{
+		SprintSpeed = SprintSpeed + ActorMainWeapon->SpintBuff;
+		JumpVelocity = JumpVelocity + ActorMainWeapon->JumpBuff;
+	}
+	else
+	{
+
+		SprintSpeed = 550.0f;
+		JumpVelocity = 550.0f;
+
+	}
+}
+
 void AESCapistChar::Interact()
 {
 	FHitResult Hit;
@@ -514,10 +542,9 @@ void AESCapistChar::Interact()
 	FCollisionQueryParams Params;
 	Params.AddIgnoredActor(this);
 
-	// Рисуем линию трассировки
 	DrawDebugLine(GetWorld(), Start, End, FColor::Green, false, 2.0f, 0, 2.0f);
 
-	// Выполняем трассировку
+	
 	if (GetWorld()->LineTraceSingleByChannel(
 		Hit, 
 		Start, 
@@ -560,9 +587,9 @@ void AESCapistChar::AimAssist()
 				ECC_Visibility,
 				FCollisionShape::MakeSphere(40.0f),
 				QueryParams);
-
+			
 			//Change on enemy c++ class in future
-			if (HitResult.GetActor() && HitResult.GetActor()->GetClass() == EnemyClassRef)
+			if (HitResult.GetActor() && HitResult.GetActor()->GetClass()->IsChildOf(EnemyClassRef))
 			{
 				CameraManager->GetCameraLocation();
 				FVector EnemyLocation = HitResult.GetActor()->GetActorLocation();

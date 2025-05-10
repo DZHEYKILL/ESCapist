@@ -10,6 +10,7 @@
 class USpringArmComponent;
 class UCameraComponent;
 class ABaseWeapon;
+class ABaseEnemy;
 
 UCLASS()
 class ESCAPIST_API AESCapistChar : public ACharacter, public IInteractable
@@ -103,7 +104,7 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "AimAssist")
 	float AimAssistStrength;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "AimAssist")
-	TSubclassOf<AActor> EnemyClassRef;
+	TSubclassOf<ABaseEnemy> EnemyClassRef;
 	//WallRunning
 	UFUNCTION(BlueprintCallable)
 	bool WallRunningSystem(float TraceDrct, float LaunchDrct, float RightLeftVelocity, float LaunchVelocity);
@@ -138,20 +139,7 @@ public:
 	void CoveringSystem();
 	UFUNCTION(BlueprintCallable)
 	FVector CoveringWallForPick(float Position);
-	//Weapon
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
-	ABaseWeapon* ActorMainWeapon;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
-	TSubclassOf<ABaseWeapon> RefMainWeapon;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
-	bool bisMainWeaponChoose;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
-	bool bisPrimaryAttack;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
-	bool bisOptionalAttack;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
-	bool bCanOptionalRifle;
-
+	
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	bool bAimRotateLeft;
@@ -173,6 +161,22 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	float BlinkCoolDown;
 
+	//Weapon
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
+	ABaseWeapon* ActorMainWeapon;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
+	TSubclassOf<ABaseWeapon> RefMainWeapon;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
+	bool bisMainWeaponChoose;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	bool bisPrimaryAttack;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	bool bisOptionalAttack;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	bool bCanOptionalRifle;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	float AttackRange;
+
 	//Rifle Properties
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	FTimerHandle PrimaryAttackTimerHandle;
@@ -193,6 +197,7 @@ public:
 	UFUNCTION()
 	void AutoFireRest();
 
+
 	UFUNCTION(BlueprintCallable)
 	void Reload();
 
@@ -200,4 +205,7 @@ public:
 	void StartOptionalWeapon();
 	UFUNCTION(BlueprintCallable)
 	void StopOptionalWeapon();
+
+	UFUNCTION(BlueprintCallable)
+	void UpdateSwordAttributes();
 };

@@ -62,7 +62,7 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	bool bReload;
 
-	//Attributes
+	//Attributes Rifle
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Attributes")
 	float Damage;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Attributes")
@@ -71,6 +71,11 @@ public:
 	float Ammo;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Attributes")
 	float Recoil;
+	//Attributes Rifle
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Attributes")
+	float SpintBuff;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Attributes")
+	float JumpBuff;
 
 	virtual void PrimaryAttack() PURE_VIRTUAL(ABaseWeapon::PrimaryAttack, );
 
