@@ -480,6 +480,29 @@ void AESCapistChar::StartOptionalWeapon()
 		case EWeaponType::Melee:
 
 			bisOptionalAttack = true;
+			ActorMainWeapon->Optional();
+			ZoomCamera = true;
+			RightViewPoint = false;
+
+			if (ParryBoxRef && GetWorld())
+			{
+				FActorSpawnParameters SpawnParams;
+				SpawnParams.Owner = this;
+				SpawnParams.Instigator = GetInstigator();
+
+				FVector SpawnLocation = GetActorLocation() + GetActorForwardVector() * 50.0f;
+
+				ParryBoxActor = GetWorld()->SpawnActor<AActor>(
+					ParryBoxRef,
+					SpawnLocation,
+					GetActorRotation(),
+					SpawnParams);
+
+				if (ParryBoxActor)
+				{
+					ParryBoxActor->AttachToComponent(GetMesh(), FAttachmentTransformRules::SnapToTargetNotIncludingScale, FName("Parry_Socket"));
+				}
+			}
 
 			break;
 		default:
@@ -509,6 +532,13 @@ void AESCapistChar::StopOptionalWeapon()
 
 		CharacterMovement->bUseControllerDesiredRotation = false;
 		CharacterMovement->bOrientRotationToMovement = true;
+
+		ZoomCamera = false;
+
+		if (ParryBoxActor)
+		{
+			ParryBoxActor->Destroy();
+		}
 
 		break;
 	default:

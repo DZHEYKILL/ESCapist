@@ -177,12 +177,18 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	float AttackRange;
 
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Parry")
+	AActor* ParryBoxActor;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Parry")
+	TSubclassOf<AActor> ParryBoxRef;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Parry")
+	bool bCanParry;
 	//Rifle Properties
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Rifle")
 	FTimerHandle PrimaryAttackTimerHandle;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Rifle")
 	bool bCanAutoFire;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Rifle")
 	float RifleFireRate;
 
 	void StartMainWeaponChoose();
