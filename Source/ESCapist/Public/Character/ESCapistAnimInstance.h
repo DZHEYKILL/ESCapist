@@ -89,4 +89,6 @@ public:
 	bool bReload;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	float Ammo;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	bool bCanParry;
 };
