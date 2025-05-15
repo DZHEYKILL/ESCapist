@@ -39,6 +39,10 @@ public:
 	
 	float DeltaTimeVar;
 	
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Stats")
+	float HitPoints;
+
 	//Camera
 	UPROPERTY()
 	APlayerCameraManager* CameraManager;
@@ -174,15 +178,19 @@ public:
 	bool bisOptionalAttack;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	bool bCanOptionalRifle;
+
+	//Sword
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	float AttackRange;
-
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Parry")
 	AActor* ParryBoxActor;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Parry")
 	TSubclassOf<AActor> ParryBoxRef;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Parry")
 	bool bCanParry;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Parry")
+	int32 ParryRand;
+
 	//Rifle Properties
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Rifle")
 	FTimerHandle PrimaryAttackTimerHandle;
@@ -190,6 +198,19 @@ public:
 	bool bCanAutoFire;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Rifle")
 	float RifleFireRate;
+
+	UFUNCTION()
+	void OnMyPointDamage(
+		AActor* DamagedActor,
+		float Damage,
+		AController* InstigatedBy,
+		FVector HitLocation,
+		UPrimitiveComponent* FHitComponent,
+		FName BoneName,
+		FVector ShotFromDirection,
+		const UDamageType* DamageType,
+		AActor* DamageCauser);
+
 
 	void StartMainWeaponChoose();
 	void StopMainWeaponChoose();

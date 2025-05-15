@@ -64,6 +64,7 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		bIsOptionalAttack = ESCapist->bisOptionalAttack;
 		bIsPrimaryAttck = ESCapist->bisPrimaryAttack;
 		bCanParry = ESCapist->bCanParry;
+		ParryRand = ESCapist->ParryRand;
 
 		if (ESCapist->ActorMainWeapon)
 		{

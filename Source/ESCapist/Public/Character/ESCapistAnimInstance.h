@@ -85,10 +85,14 @@ public:
 	bool bIsOptionalAttack;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bIsPrimaryAttck;
+	//Rifle
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bReload;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	float Ammo;
+	//Sword
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bCanParry;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	int32 ParryRand;
 };

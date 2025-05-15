@@ -19,6 +19,8 @@ AESCapistChar::AESCapistChar()
 {
 	//  VARIABLES  //
 
+	HitPoints = 100.0f;
+
 	//Movement
 	bIsCanMove = true;
 	WalkSpeed = 180.0f;
@@ -143,7 +145,15 @@ void AESCapistChar::Tick(float DeltaTime)
 	FovScale = CharacterMovement->Velocity.Size() > 400.0f;
 	
 	AimAssist();
+	/*
 	
+	if (this && !IsPendingKill())
+	{
+		OnTakePointDamage.AddDynamic(this, &AESCapistChar::OnMyPointDamage);
+	}
+	
+	*/
+
 	//leftWall
 	if (!bisRightWall)
 	{
@@ -366,6 +376,25 @@ void AESCapistChar::Blink(float Alpha)
 	FVector NewLoc = FMath::Lerp(GetActorLocation(), CharacterMovement->GetLastInputVector() * 30.0f + GetActorLocation(), Alpha);
 
 	SetActorLocation(NewLoc);
+
+}
+
+void AESCapistChar::OnMyPointDamage(
+	AActor* DamagedActor, 
+	float Damage, 
+	AController* InstigatedBy, 
+	FVector HitLocation, 
+	UPrimitiveComponent* FHitComponent, 
+	FName BoneName, 
+	FVector ShotFromDirection, 
+	const UDamageType* DamageType, 
+	AActor* DamageCauser)
+{
+	HitPoints = HitPoints - Damage;
+	if (HitPoints <= 0.0f)
+	{
+		//Pause game / red screen / add widget
+	}
 
 }
 
