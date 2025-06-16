@@ -32,6 +32,8 @@ AESCapistChar::AESCapistChar()
 	//Weapon
 	bisMainWeaponChoose = false;
 	bCanAutoFire = true;
+	bisWorkOnBench = false;
+	bPutWeaponOnTable = false;
 
 	//Abilities
 	SlowMotionDuration = 2.0f;
@@ -616,6 +618,22 @@ void AESCapistChar::Interact()
 		{
 			// Вызываем правильный метод через Execute_Interact
 			IInteractable::Execute_Interact(HitActor, this);
+			
+			/*
+			
+			// 2. Ставим перед объектом (например, на 100 см назад от поверхности)
+			FVector WorkbenchForward = HitActor->GetActorForwardVector();
+			FVector TargetLocation = HitActor->GetActorLocation() - WorkbenchForward * 100.f;
+			SetActorLocation(TargetLocation);
+
+			// 3. Поворачиваемся лицом к верстаку
+			FRotator LookAtRotation = (HitActor->GetActorLocation() - GetActorLocation()).Rotation();
+			LookAtRotation.Pitch = 0.f; // чтобы не смотреть вверх/вниз
+			LookAtRotation.Roll = 0.f;
+			SetActorRotation(LookAtRotation);
+			
+			*/
+
 		}
 	}
 }
@@ -956,6 +974,7 @@ FVector AESCapistChar::CoveringWallForPick(float Position)
 	return TraceStartVector;
 
 }
+
 
 
 //попа няшка крамбл куки тинкий  

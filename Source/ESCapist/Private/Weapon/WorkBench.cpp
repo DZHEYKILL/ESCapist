@@ -5,12 +5,15 @@
 #include "Character/ESCapistChar.h"
 #include "Weapon/BaseWeapon.h"
 #include "Weapon/WeaponComponent/WeaponComponent.h"
+#include "Camera/CameraComponent.h"
 
 // Sets default values
 AWorkBench::AWorkBench()
 {
 
-
+	Scene = CreateDefaultSubobject<USceneComponent>("SceneComponent");
+	RootComponent = Scene;
+	
 }
 
 
@@ -25,21 +28,25 @@ void AWorkBench::BeginPlay()
 }
 void AWorkBench::Interact_Implementation(APawn* InstigatorPawn)
 {
-	if (InstigatorPawn)
-	{
+	/*
+	
+		if (InstigatorPawn)
+		{
 
-			ESCapistChar = Cast<AESCapistChar>(InstigatorPawn);
+				ESCapistChar = Cast<AESCapistChar>(InstigatorPawn);
 
-			if (ESCapistChar)
-			{
+				if (ESCapistChar)
+				{
 
-				ActorMainWeapon = ESCapistChar->ActorMainWeapon;
+					ActorMainWeapon = ESCapistChar->ActorMainWeapon;
 
-				UE_LOG(LogTemp, Warning, TEXT("Work Bench SU4KA! %s"), *InstigatorPawn->GetName());
-			}
-			return;
-		
-	}
+					UE_LOG(LogTemp, Warning, TEXT("Work Bench SU4KA! %s"), *InstigatorPawn->GetName());
+				}
+				return;
+			
+		}
+	
+	*/
 }
 void AWorkBench::SetWeapon(TSubclassOf<ABaseWeapon> WeaponToSet)
 {
@@ -49,6 +56,7 @@ void AWorkBench::SetWeapon(TSubclassOf<ABaseWeapon> WeaponToSet)
 }
 void AWorkBench::SetComponent(FString ComponentNameToSet, TSubclassOf<AWeaponComponent> ComponentToSet)
 {
+	
 	if (ESCapistChar)
 	{
 		ActorMainWeapon = ESCapistChar->ActorMainWeapon;
@@ -57,6 +65,8 @@ void AWorkBench::SetComponent(FString ComponentNameToSet, TSubclassOf<AWeaponCom
 
 	if (ActorMainWeapon)
 	{
+		UE_LOG(LogTemp, Warning, TEXT("Actor %s has begun play!"), *ActorMainWeapon->GetName());
+
 		if (ActorMainWeapon->Components.FindRef(ComponentNameToSet))
 		{
 			ActorMainWeapon->Components.FindRef(ComponentNameToSet)->Destroy();
@@ -85,4 +95,16 @@ void AWorkBench::SetComponent(FString ComponentNameToSet, TSubclassOf<AWeaponCom
 	}
 	
 
+}
+float AWorkBench::GetComponent(TSubclassOf<AWeaponComponent> ComponentToSet)
+{
+
+	AWeaponComponent* TempComponent = NewObject<AWeaponComponent>(this, ComponentToSet);
+	if (TempComponent)
+	{
+		float ComponentValue = TempComponent->Value;
+		
+		return ComponentValue;
+	}
+	return 0.0f;
 }

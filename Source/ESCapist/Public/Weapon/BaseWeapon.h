@@ -71,7 +71,8 @@ public:
 	float Ammo;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Attributes")
 	float Recoil;
-	//Attributes Rifle
+
+	//Attributes Sword
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Attributes")
 	float SpintBuff;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Attributes")

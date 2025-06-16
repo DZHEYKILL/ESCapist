@@ -11,6 +11,7 @@
 class AESCapistChar;
 class ABaseWeapon;
 class AWeaponComponent;
+class UCameraComponent;
 
 UCLASS()
 class ESCAPIST_API AWorkBench : public AActor , public IInteractable
@@ -30,7 +31,8 @@ public:
 	AESCapistChar* ESCapistChar;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapons")
 	TSubclassOf<AESCapistChar>ESCapistCharRef;
-
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Component")
+	USceneComponent* Scene;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapons")
 	ABaseWeapon* ActorMainWeapon;
@@ -45,7 +47,39 @@ public:
 	//FString ComponentNameToSet;
 	UFUNCTION(BlueprintCallable)
 	void SetComponent(FString ComponentNameToSet,TSubclassOf<AWeaponComponent> ComponentToSet);
+	UFUNCTION(BlueprintCallable)
+	float GetComponent(TSubclassOf<AWeaponComponent> ComponentToSet);
 
 
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Components")
+	bool bBarrel_lvl1;
+	UPROPERTY(EditDefaultsOnly ,BlueprintReadWrite, Category = "Weapon Components")
+	bool bBarrel_lvl2;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Components")
+	bool bBarrel_lvl3;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Components")
+	bool bBarrel_lvl4;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Components")
+	bool bButt_lvl1;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Components")
+	bool bButt_lvl2;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Components")
+	bool bButt_lvl3;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Components")
+	bool bClip_lvl1;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Components")
+	bool bClip_lvl2;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Components")
+	bool bClip_lvl3;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Components")
+	bool bGrip_lvl1;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Components")
+	bool bGrip_lvl2;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Components")
+	bool bGrip_lvl3;
 
 };

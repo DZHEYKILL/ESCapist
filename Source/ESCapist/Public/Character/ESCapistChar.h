@@ -103,12 +103,14 @@ public:
 	void Interact();
 	
 	void AimAssist();
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "AimAssist")
 	bool bAimAssist;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "AimAssist")
 	float AimAssistStrength;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "AimAssist")
 	TSubclassOf<ABaseEnemy> EnemyClassRef;
+
 	//WallRunning
 	UFUNCTION(BlueprintCallable)
 	bool WallRunningSystem(float TraceDrct, float LaunchDrct, float RightLeftVelocity, float LaunchVelocity);
@@ -165,6 +167,15 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	float BlinkCoolDown;
 
+	//Thanatioum
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	int32 Thanatium;
+
+	//WorkBench
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "WorkBench")
+	bool bisWorkOnBench;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "WorkBench")
+	bool bPutWeaponOnTable;
 	//Weapon
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon")
 	ABaseWeapon* ActorMainWeapon;

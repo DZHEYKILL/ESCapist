@@ -67,7 +67,11 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	bool bisRightWallRun;
 
-
+	//WorkBench 
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "WorkBench")
+	bool bisWorkOnBench;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "WorkBench")
+	bool bPutWeaponOnTable;
 	//Weapon
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	EWeaponType WeaponType;
