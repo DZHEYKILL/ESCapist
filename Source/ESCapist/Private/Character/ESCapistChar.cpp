@@ -419,7 +419,9 @@ void AESCapistChar::StartPrimaryAttackWeapon()
 		{
 		case  EWeaponType::Gun:
 
-			if (bisOptionalAttack && !GetWorld()->GetTimerManager().IsTimerActive(PrimaryAttackTimerHandle) && !ActorMainWeapon->bReload)
+			if (bisOptionalAttack && !GetWorld()->GetTimerManager().IsTimerActive(PrimaryAttackTimerHandle) && 
+				!ActorMainWeapon->bReload && 
+				 ActorMainWeapon->Ammo != 0.0f)
 			{
 
 				bisPrimaryAttack = true;
@@ -452,7 +454,7 @@ void AESCapistChar::StopPrimaryAttackWeapon()
 
 void AESCapistChar::StartFireTimer()
 {
-	if (bCanAutoFire && !ActorMainWeapon->bReload)
+	if (bCanAutoFire && !ActorMainWeapon->bReload && ActorMainWeapon->Ammo != 0.0f)
 	{
 		bCanAutoFire = false;
 
@@ -477,9 +479,14 @@ void AESCapistChar::AutoFireRest()
 	
 	
 
-	if (bisPrimaryAttack)
+	if (bisPrimaryAttack && ActorMainWeapon->Ammo != 0.0f)
 	{
 		StartFireTimer();
+	}
+	else
+	{
+		bisPrimaryAttack = false;
+		Reload();
 	}
 
 }

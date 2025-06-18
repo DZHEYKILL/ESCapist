@@ -60,7 +60,7 @@ void ARifle::PrimaryAttack()
 	//UE_LOG(LogTemp, Warning, TEXT("Primary() called in Rifle %s"), *GetName());
 
 
-	if (Ammo != 0.0f)
+	if (Ammo != 0.0f || ClipInt != 0)
 	{
 		//bReload = false;
 		Ammo--;
@@ -181,26 +181,32 @@ void ARifle::UpdateAttributes()
 
 void ARifle::Reload()
 {
-	bReload = true;
-
-	float ReloadTime;
-
-	if (Ammo == 0.0f)
+	if (ClipInt != 0)
 	{
-		ReloadTime = 1.5f;
-	}
-	else
-	{
-		ReloadTime = 1.0f;
-	}
-	FTimerDelegate TimerDel;
-	TimerDel.BindLambda([this]()
+		
+
+		bReload = true;
+
+		float ReloadTime;
+
+		if (Ammo == 0.0f)
 		{
-			Ammo = GetComponentValue("Clip");
-			bReload = false;
-		});
+			ReloadTime = 1.5f;
+		}
+		else
+		{
+			ReloadTime = 1.0f;
+		}
+		FTimerDelegate TimerDel;
+		TimerDel.BindLambda([this]()
+			{
+				ClipInt--;
+				Ammo = GetComponentValue("Clip");
+				bReload = false;
+			});
 
-	GetWorld()->GetTimerManager().SetTimer(ReloadTimer, TimerDel, ReloadTime, false);
+		GetWorld()->GetTimerManager().SetTimer(ReloadTimer, TimerDel, ReloadTime, false);
+	}
 
 	
 }

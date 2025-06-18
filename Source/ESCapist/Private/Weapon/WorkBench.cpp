@@ -96,15 +96,29 @@ void AWorkBench::SetComponent(FString ComponentNameToSet, TSubclassOf<AWeaponCom
 	
 
 }
-float AWorkBench::GetComponent(TSubclassOf<AWeaponComponent> ComponentToSet)
+AWeaponComponent* AWorkBench::GetComponent(FString ComponentNameToGet)
 {
 
-	AWeaponComponent* TempComponent = NewObject<AWeaponComponent>(this, ComponentToSet);
-	if (TempComponent)
+	if (ESCapistChar)
 	{
-		float ComponentValue = TempComponent->Value;
-		
-		return ComponentValue;
+		ActorMainWeapon = ESCapistChar->ActorMainWeapon;
+
 	}
-	return 0.0f;
+
+	if (ActorMainWeapon)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Actor %s has begun play!"), *ActorMainWeapon->GetName());
+
+		if (ActorMainWeapon->Components.FindRef(ComponentNameToGet))
+		{
+			AWeaponComponent* ComponentToGet = ActorMainWeapon->Components.FindRef(ComponentNameToGet);
+			if (ComponentToGet)
+			{
+				return ComponentToGet;
+
+			}
+
+		}
+	}
+	return nullptr;
 }

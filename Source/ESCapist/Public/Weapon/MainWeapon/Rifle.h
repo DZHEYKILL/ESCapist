@@ -37,6 +37,7 @@ public:
 	USoundBase* FireSound;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon")
 	FTimerHandle ReloadTimer;
+	
 
 	virtual void PrimaryAttack() override;
 	virtual void Optional() override;

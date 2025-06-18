@@ -48,7 +48,7 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void SetComponent(FString ComponentNameToSet,TSubclassOf<AWeaponComponent> ComponentToSet);
 	UFUNCTION(BlueprintCallable)
-	float GetComponent(TSubclassOf<AWeaponComponent> ComponentToSet);
+	AWeaponComponent* GetComponent(FString ComponentNameToSet);
 
 
 
