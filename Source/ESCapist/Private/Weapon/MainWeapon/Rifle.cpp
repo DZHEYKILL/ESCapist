@@ -60,7 +60,7 @@ void ARifle::PrimaryAttack()
 	//UE_LOG(LogTemp, Warning, TEXT("Primary() called in Rifle %s"), *GetName());
 
 
-	if (Ammo != 0.0f || ClipInt != 0)
+	if (Ammo != 0.0f && ClipInt != -1)
 	{
 		//bReload = false;
 		Ammo--;
