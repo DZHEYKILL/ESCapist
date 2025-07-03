@@ -87,6 +87,24 @@ void AWorkBench::SetComponent(FString ComponentNameToSet, TSubclassOf<AWeaponCom
 						EAttachmentRule::KeepRelative, 
 						true), 
 						NewComponent->SocketName);
+				
+				
+				if (ComponentNameToSet == "Butt")
+				{
+					ActorMainWeapon->ComponentsRefArray[0] = ComponentToSet;
+				}
+				else if (ComponentNameToSet == "Barrel")
+				{
+					ActorMainWeapon->ComponentsRefArray[1] = ComponentToSet;
+				}
+				else if (ComponentNameToSet == "Clip")
+				{
+					ActorMainWeapon->ComponentsRefArray[2] = ComponentToSet;
+				}
+				else if (ComponentNameToSet == "Grip")
+				{
+					ActorMainWeapon->ComponentsRefArray[3] = ComponentToSet;
+				}
 
 				ActorMainWeapon->UpdateAttributes();
 			}

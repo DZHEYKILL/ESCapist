@@ -50,7 +50,14 @@ public:
 	UFUNCTION(BlueprintCallable)
 	AWeaponComponent* GetComponent(FString ComponentNameToSet);
 
-
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapons")
+	bool bM4A4;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Components")
+	bool bSword_lvl1;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Components")
+	bool bSword_lvl2;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Components")
+	bool bSword_lvl3;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Components")
 	bool bBarrel_lvl1;
