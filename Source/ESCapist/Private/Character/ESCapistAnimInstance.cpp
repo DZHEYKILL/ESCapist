@@ -22,6 +22,7 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		Velocity = ESCapist->GetVelocity();
 		Velocity.Z = 0;
 		Speed = Velocity.Size();
+		JogSpeed = Speed / 540.0f;
 
 		//Foots Positions
 		RightFoot = ESCapist->GetMesh()->GetBoneLocation("RightFoot");
@@ -67,8 +68,24 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 		bIsMainWeaponChoose = ESCapist->bisMainWeaponChoose;
 		bIsOptionalAttack = ESCapist->bisOptionalAttack;
 		bIsPrimaryAttck = ESCapist->bisPrimaryAttack;
+		
+		//Rifle
+		if (ESCapist->ActorMainWeapon)
+		{
+			if (ESCapist->ActorMainWeapon->FireRate != 0.0f)
+			{
+				FireRate = ESCapist->ActorMainWeapon->FireRate / 0.2f;
+			}
+
+		}
+		
+		//Sword
 		bCanParry = ESCapist->bCanParry;
 		ParryRand = ESCapist->ParryRand;
+
+		bCanMeleeHit = ESCapist->bCanMeleeHit;
+		HitAnimInt = ESCapist->HitAnimInt;
+		DistanceToHit = ESCapist->DistanceToHit;
 
 		if (ESCapist->ActorMainWeapon)
 		{
@@ -76,7 +93,14 @@ void UESCapistAnimInstance::UpdateAnimationProperties(float DeltaTime)
 			bReload = ESCapist->ActorMainWeapon->bReload;
 			Ammo = ESCapist->ActorMainWeapon->Ammo;
 		}
-
+		if (bIsInAir)
+		{
+			BlendWeightSword = 0.4f;
+		}
+		else
+		{
+			BlendWeightSword = 1.0f;
+		}
 	}
 
 }

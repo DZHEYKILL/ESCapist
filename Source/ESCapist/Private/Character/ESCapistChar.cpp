@@ -290,37 +290,45 @@ void AESCapistChar::Turn(float AxisValue)
 
 void AESCapistChar::JumpStart()
 {
+	if (!bInSafeZone)
+	{
+
+		//BackFlip
+		FVector Start = GetActorLocation() + GetActorForwardVector() * 150.0f;
+		FVector DownVector = GetActorUpVector() * -500.0f;
+		FVector End = Start + DownVector;
+
+		FHitResult HitResult;
+
+		FCollisionQueryParams QueryParams;
+		QueryParams.AddIgnoredActor(this);
+
+		bool bHit = GetWorld()->LineTraceSingleByChannel(
+		HitResult,
+		Start,
+		End,
+		ECC_Visibility,
+		QueryParams);
+		/*
+	if (!HitResult.bBlockingHit)
+			{
+					bIsCanBackFlip  = true;
+			}
+			else
+			{
+					bIsCanBackFlip = false;
+			}
+		
+		*/
+		CharacterMovement->JumpZVelocity = JumpVelocity;
+		Jump();
+		bIsJump = true;
+		bRandomBool = FMath::RandBool();
+	}
 
 
-	//BackFlip
-	FVector Start = GetActorLocation() + GetActorForwardVector() * 150.0f;
-	FVector DownVector = GetActorUpVector() * -500.0f;
-	FVector End = Start + DownVector;
+	
 
-	FHitResult HitResult;
-
-	FCollisionQueryParams QueryParams;
-	QueryParams.AddIgnoredActor(this);
-
-	bool bHit = GetWorld()->LineTraceSingleByChannel(
-	HitResult,
-	Start,
-	End,
-	ECC_Visibility,
-	QueryParams);
-
-		if (!HitResult.bBlockingHit)
-		{
-				bIsCanBackFlip  = true;
-		}
-		else
-		{
-				bIsCanBackFlip = false;
-		}
-	CharacterMovement->JumpZVelocity = JumpVelocity;
-	Jump();
-	bIsJump = true;
-	bRandomBool = FMath::RandBool();
 }
 
 void AESCapistChar::JumpStop()
@@ -330,18 +338,15 @@ void AESCapistChar::JumpStop()
 }
 
 void AESCapistChar::SprintStart()
-{
-
-	if (bIsCanMove)
 	{
-		CharacterMovement->MaxWalkSpeed = SprintSpeed;
-		bisSprint = true;
 
+		if (bIsCanMove && !bInSafeZone)
+		{
+			CharacterMovement->MaxWalkSpeed = SprintSpeed;
+			bisSprint = true;
+
+		}
 	}
-
-	
-
-}
 
 void AESCapistChar::SprintStop()
 {
@@ -357,29 +362,143 @@ void AESCapistChar::SprintStop()
 
 void AESCapistChar::SlowMotion(float Alpha)
 {
+	if (!bInSafeZone)
+	{
+		float DelayLerp = FMath::Lerp(1.0f, 0.3f, Alpha);
+		float PostProccessLerp = FMath::Lerp(0.0f, 1.0f, Alpha);
 
-	float DelayLerp = FMath::Lerp(1.0f, 0.3f, Alpha);
-	float PostProccessLerp = FMath::Lerp(0.0f, 1.0f, Alpha);
+		GetWorld()->GetWorldSettings()->SetTimeDilation(DelayLerp);
+		UGameplayStatics::SetGlobalPitchModulation(GetWorld(), DelayLerp, 0.0f);
 
-	GetWorld()->GetWorldSettings()->SetTimeDilation(DelayLerp);
-	UGameplayStatics::SetGlobalPitchModulation(GetWorld(), DelayLerp, 0.0f);
+		Camera->PostProcessSettings = SlowMoPostProcessSettings;
 
-	Camera->PostProcessSettings = SlowMoPostProcessSettings;
+		Camera->SetPostProcessBlendWeight(PostProccessLerp);
 
-	Camera->SetPostProcessBlendWeight(PostProccessLerp);
+	}
 
 }
 
 void AESCapistChar::Blink(float Alpha)
 {
-	GetActorLocation();
-	CharacterMovement->GetLastInputVector() * 30.0f;
+	if (!bInSafeZone)
+	{
+		GetActorLocation();
+		CharacterMovement->GetLastInputVector() * 30.0f;
 
-	FVector NewLoc = FMath::Lerp(GetActorLocation(), CharacterMovement->GetLastInputVector() * 30.0f + GetActorLocation(), Alpha);
+		FVector NewLoc = FMath::Lerp(GetActorLocation(), CharacterMovement->GetLastInputVector() * 30.0f + GetActorLocation(), Alpha);
 
-	SetActorLocation(NewLoc);
+		SetActorLocation(NewLoc);
+
+	}
 
 }
+
+bool AESCapistChar::SwordTrace()
+{
+	if (bisMainWeaponChoose)
+	{
+
+		CameraManager->GetCameraLocation();
+		CameraManager->GetActorForwardVector()*250;
+
+		HitTraceStart = CameraManager->GetCameraLocation() + CameraManager->GetActorForwardVector() * 250;
+		HitTraceEnd = HitTraceStart + CameraManager->GetActorForwardVector() * 350;
+		float Radius = 25.0f;
+
+
+		FCollisionQueryParams QueryParams;
+		QueryParams.AddIgnoredActor(this); // Игнорировать самого себя (если нужно)
+		QueryParams.bTraceComplex = false; // или true, если нужно более точное попадание
+
+		FHitResult Hit;
+
+		bool bHit = GetWorld()->SweepSingleByChannel(
+			Hit,
+			HitTraceStart,
+			HitTraceEnd,
+			FQuat::Identity,
+			ECC_Visibility,
+			FCollisionShape::MakeSphere(Radius),
+			QueryParams);
+
+		if (bHit && Hit.GetActor()->IsA(ABaseEnemy::StaticClass()))
+		{
+			bCanMeleeHit = true;
+			DistanceToHit = Hit.Distance;
+			HitAnimInt = FMath::RandRange(0, 2);
+			ActorLocationHit = GetActorLocation();
+			EnemyToHit = Hit.GetActor();
+
+			GetCharacterMovement()->DisableMovement();
+
+			if (DistanceToHit > 100.0f)
+			{
+				return true;
+			}
+			else
+			{
+				
+				GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+
+				UGameplayStatics::ApplyPointDamage(
+					Hit.GetActor(),         
+					100.0f,            
+					GetActorLocation() + GetActorForwardVector() * 500, 
+					Hit,    
+					GetController(), 
+					ActorMainWeapon,   
+					UDamageType::StaticClass());
+				return false;
+			}
+
+
+		};
+
+
+
+	}
+	return false;
+}
+
+void AESCapistChar::SwordHitLocRotCalc(float Alpha, AActor* Enemy, FVector TraceEnd, int RangeHit)
+{
+	FVector AVector = ActorLocationHit;
+	FVector BVector = Enemy->GetActorLocation() - TraceEnd;
+	BVector.Normalize(1.0f);
+	BVector = BVector * RangeHit;
+	BVector = FVector(BVector.X, BVector.Y, 0.0f);
+	BVector = Enemy->GetActorLocation() - BVector;
+
+	SetActorLocation(FMath::Lerp(AVector, BVector, Alpha));
+
+	FRotator TargetRot = UKismetMathLibrary::FindLookAtRotation(GetActorLocation(), HitTraceEnd);
+
+	SetActorRotation(FMath::Lerp(GetActorRotation(), TargetRot,Alpha));
+}
+
+void AESCapistChar::SwordHitFinish()
+{
+	bCanMeleeHit = false;
+	GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+
+	FHitResult HitResult;
+	HitResult.ImpactPoint = EnemyToHit->GetActorLocation(); 
+
+	UGameplayStatics::ApplyPointDamage(
+		EnemyToHit,
+		100.0f,
+		GetActorForwardVector(),   
+		HitResult,
+		GetController(),
+		ActorMainWeapon,
+		UDamageType::StaticClass());
+	
+	
+}
+
+
+
+
 
 void AESCapistChar::OnMyPointDamage(
 	AActor* DamagedActor, 
@@ -412,7 +531,7 @@ void AESCapistChar::StopMainWeaponChoose()
 
 void AESCapistChar::StartPrimaryAttackWeapon()
 {
-	if (bisMainWeaponChoose)
+	if (bisMainWeaponChoose && !bInSafeZone)
 	{
 
 		switch (ActorMainWeapon->WeaponType)
@@ -503,7 +622,7 @@ void AESCapistChar::Reload()
 
 void AESCapistChar::StartOptionalWeapon()
 {
-	if (bisMainWeaponChoose)
+	if (bisMainWeaponChoose && !bInSafeZone)
 	{
 		switch (ActorMainWeapon->WeaponType)
 		{
@@ -693,7 +812,7 @@ bool AESCapistChar::WallRunningSystem(float TraceDrct, float LaunchDrct, float R
 {
 	bCanWallRun = false;
 
-	if (bIsInAir)
+	if (bIsInAir && !bInSafeZone)
 	{
 		FVector Start = GetActorLocation();
 		FVector RightVector = GetActorRightVector();

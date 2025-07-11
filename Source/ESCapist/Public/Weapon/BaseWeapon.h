@@ -84,8 +84,9 @@ public:
 	float JumpBuff;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Attributes")
-	float ParryMax = 100.0f;
-
+	int64 ParryMax = 5;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Attributes")
+	int64 ParryCurrent = 5;
 
 	virtual void PrimaryAttack() PURE_VIRTUAL(ABaseWeapon::PrimaryAttack, );
 

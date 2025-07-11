@@ -36,7 +36,9 @@ public:
 	UPROPERTY(EditDefaultsOnly , BlueprintReadWrite)
 	UCameraComponent* Camera;
 	UCharacterMovementComponent* CharacterMovement;
-	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	bool bInSafeZone;
+
 	float DeltaTimeVar;
 	
 
@@ -155,17 +157,23 @@ public:
 	//Abilities
 	UFUNCTION(BlueprintCallable)
 	void SlowMotion(float Alpha);
-	UPROPERTY(EditDefaultsOnly,BlueprintReadWrite)
+	UPROPERTY(EditDefaultsOnly,BlueprintReadWrite, Category = "Ability")
 	float SlowMotionDuration;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Ability")
 	float SlowMotionCoolDownf;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Ability")
+	bool bHaveSlowMotion;
 
 	UFUNCTION(BlueprintCallable)
 	void Blink(float Alpha);
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Ability")
 	float BlinkDuration;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Ability")
 	float BlinkCoolDown;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Ability")
+	bool bHaveBlink;
 
 	//Thanatioum
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
@@ -201,6 +209,29 @@ public:
 	bool bCanParry;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Parry")
 	int32 ParryRand;
+
+	UFUNCTION(BlueprintCallable)
+	bool SwordTrace();
+	UFUNCTION(BlueprintCallable)
+	void SwordHitLocRotCalc(float Alpha, AActor* Enemy,FVector TraceEnd,int RangeHit);
+	UFUNCTION(BlueprintCallable)
+	void SwordHitFinish();
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "SwordCombat")
+	bool bCanMeleeHit;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "SwordCombat")
+	float DistanceToHit;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "SwordCombat")
+	FVector ActorLocationHit;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "SwordCombat")
+	FVector HitTraceStart;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "SwordCombat")
+	FVector HitTraceEnd;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "SwordCombat")
+	AActor* EnemyToHit;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "SwordCombat")
+	int HitAnimInt;
+
 
 	//Rifle Properties
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Rifle")

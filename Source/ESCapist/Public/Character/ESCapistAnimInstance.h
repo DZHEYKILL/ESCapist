@@ -40,6 +40,8 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	float Speed;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	float JogSpeed;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	bool bIsInAir;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
@@ -72,6 +74,7 @@ public:
 	bool bisWorkOnBench;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "WorkBench")
 	bool bPutWeaponOnTable;
+
 	//Weapon
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	EWeaponType WeaponType;
@@ -89,14 +92,28 @@ public:
 	bool bIsOptionalAttack;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bIsPrimaryAttck;
+
 	//Rifle
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bReload;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	float Ammo;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	float FireRate;
+
 	//Sword
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	float BlendWeightSword;
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bCanParry;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	int32 ParryRand;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	bool bCanMeleeHit;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	int HitAnimInt;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	float DistanceToHit;
 };
