@@ -160,14 +160,14 @@ void AESCapistChar::Tick(float DeltaTime)
 	if (!bisRightWall)
 	{
 
-		bisLeftWall = WallRunningSystem(-90.0f, 80.0f, 4.0f, JumpVelocity - 100.0f);
+		bisLeftWall = WallRunningSystem(-90.0f, 80.0f, 4.0f, JumpVelocity);
 		
 	}
 	//RightWall
 	if (!bisLeftWall)
 	{
 
-		bisRightWall = WallRunningSystem(90.0f, -80.0f, 4.0f, JumpVelocity - 100.0f);
+		bisRightWall = WallRunningSystem(90.0f, -80.0f, 4.0f, JumpVelocity);
 			
 	}
 	
@@ -864,9 +864,10 @@ bool AESCapistChar::WallRunningSystem(float TraceDrct, float LaunchDrct, float R
 
 				if (bIsJump )
 				{
-					FVector LaunchMath = GetActorRightVector() * RightLeftVelocity * LaunchDrct + GetActorForwardVector();
+					//FVector LaunchMath = GetActorRightVector() * RightLeftVelocity * LaunchDrct + GetActorForwardVector();
+					FVector LaunchMath = (CameraManager->GetActorForwardVector() * 700) + (GetActorRightVector() * LaunchDrct);
 					FVector Launch = FVector(LaunchMath.X, LaunchMath.Y, LaunchVelocity);
-					LaunchCharacter(Launch, false, false);
+					LaunchCharacter(Launch, true, true);
 					
 				
 				}
